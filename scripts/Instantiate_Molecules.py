@@ -59,27 +59,25 @@ def handle_ionic(represent_type, names_and_pos, materials_dict, connect_with_sym
     :param materials_dict: (dict) Materials that can be accessed with present elements' symbols.
     :param connect_with_symbols: (list) List of connections between atoms.
     :param element_data: (dict) Available data for the present elements.
-    :param ion_data: (dict) Available data for the present ions.
-    :param ion_input: (dict) Input data for the ions.
+    :param ion_data: (dict) Unused; kept so the call signature doesn't change.
+    :param ion_input: (dict[str, Ionic]) Resolved ions from Ions.resolve_ion_radii -
+                      element symbol -> Ionic with its radius filled in.
     :param unit_cell: (str) Unit cell identifier.
     :return: None
     """
-    refined_ion_data = Ions.RemoveNonSpecifiedIons(ion_data, ion_input)
-    print("5: getting ionic radii from input ...")
-    Ions.GetIonDataFromInput(refined_ion_data, ion_input)
-    refined_element_data = Ions.RemoveSpecifiedIonsFromElementDict(refined_ion_data, element_data)
-    refined_element_positions = Ions.RemoveSpecifiedIonsFromElementDict(refined_ion_data, names_and_pos)
-    ion_positions = Ions.GetIonPositions(names_and_pos, refined_ion_data)
+    # ion_input is already resolved (Ions.resolve_ion_radii): {symbol: Ionic with radius}.
+    ion_positions, refined_element_positions = Ions.split_by_ions(names_and_pos, ion_input)
+    refined_element_data = {symbol: data for symbol, data in element_data.items() if symbol not in ion_input}
     
     #helper functions. Which is going to be used depends on represent_type
     def ball_and_stick():
         Primitives.InstantiateBondsFromConnectivity(names_and_pos, materials_dict, connect_with_symbols, unit_cell)
         if refined_element_positions:
             Primitives.InstantiateElementsFromDictionary(refined_element_positions, refined_element_data, materials_dict)
-        if refined_ion_data:
+        if ion_positions:
             Primitives.InstantiateIonsFromDictionary(ion_positions, ion_input, materials_dict)
     def stick_only():
-        Primitives.InstantiateBondsFromConnectivity(names_and_pos, materials_dict, connect_with_symbols)
+        Primitives.InstantiateBondsFromConnectivity(names_and_pos, materials_dict, connect_with_symbols, unit_cell)
     def van_der_waals():
         Primitives.InstantiateElementsFromDictionary(names_and_pos, element_data, materials_dict, van_der_waals=True)
         print("5: Ionic radii replaced with van der Waals radii")

@@ -118,7 +118,7 @@ class Main_Body(object):
         self.ion_data = {}
         self.connect_with_symbols = []
         self.bond_list = []
-        self.ion_input = []
+        self.ion_input = {}
         self.elements_present = []
         
         self.imported_modules = {}  # Dictionary to store dynamically loaded modules
@@ -295,21 +295,25 @@ class Main_Body(object):
         Prepares ions for the molecule.
 
         Calls:
-        - `GetDataForExistingElements` from `Refine_Elements` module.
-        - `CreateIonDataFromInput` from `Ions` module.
+        - `resolve_ion_radii` from `Ions` module (radii from external_data/ionic_radii.json).
+
+        self.ion_input becomes {symbol: Ionic(charge, coordination, radius)} for
+        every element that resolved to an ionic radius; elements that didn't
+        (missing pair, not in the structure) are rendered with their covalent
+        radius and a WARNING is printed. Listing an element twice raises
+        ValueError, which stops the conversion.
         :return: None
         """
-        Refine_Elements = self.get_module("Refine_Elements")
-        Atom_Data = self.get_module("Atom_Data")
         Ions = self.get_module("Ions")
-        self.ion_data = Refine_Elements.GetDataForExistingElements(self.elements_present, Atom_Data.IonicRadii)
+        self.ion_data = {}  # no longer needed by Instantiate_Molecules; kept for compatibility
         print("4: Checking for present ion specifications ...")
-        if self.ion_input_list:
-            print("4.1: ion_input_list is not empty")
-            self.ion_input = Ions.CreateIonDataFromInput(self.ion_input_list)
+        if self.is_ionic == "1" and self.ion_input_list:
+            self.ion_input = Ions.resolve_ion_radii(self.ion_input_list, self.elements_present)
+            if not self.ion_input:
+                print("4.1: no specified ion could be resolved; rendering with covalent radii")
         else:
-            print("4: There are no ions with charge, coordination, and spin specified")
-            self.ion_input = []    
+            print("4: There are no ions with charge and coordination specified")
+            self.ion_input = {}
     
     def Build_Molecule(self): 
         """
@@ -815,11 +819,10 @@ class Main_Body(object):
                 continue
             if self.represent_type == "Van-der-Waals":
                 margin = max(margin, data.get_vanDerWaals())
+            elif symbol in self.ion_input:
+                margin = max(margin, self.ion_input[symbol].radius / 2)
             else:
                 margin = max(margin, data.get_radius() / 2)
-                if self.is_ionic == "1":
-                    for ion in Atom_Data.IonicRadii.get(symbol, []):
-                        margin = max(margin, ion.radius / 2)
         return margin
 
     def Prepare_Closed_Cell(self, repeats):

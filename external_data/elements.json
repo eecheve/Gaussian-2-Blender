@@ -1,0 +1,1070 @@
+{
+  "_about": [
+    "Element symbols, names, atomic numbers and periodic-table positions, used by the GUI's periodic table picker.",
+    "group is null for the lanthanide/actinide rows; series_column (0-14) places them in their row."
+  ],
+  "elements": [
+    {
+      "symbol": "H",
+      "name": "Hydrogen",
+      "number": 1,
+      "period": 1,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "He",
+      "name": "Helium",
+      "number": 2,
+      "period": 1,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Li",
+      "name": "Lithium",
+      "number": 3,
+      "period": 2,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Be",
+      "name": "Beryllium",
+      "number": 4,
+      "period": 2,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "B",
+      "name": "Boron",
+      "number": 5,
+      "period": 2,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "C",
+      "name": "Carbon",
+      "number": 6,
+      "period": 2,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "N",
+      "name": "Nitrogen",
+      "number": 7,
+      "period": 2,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "O",
+      "name": "Oxygen",
+      "number": 8,
+      "period": 2,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "F",
+      "name": "Fluorine",
+      "number": 9,
+      "period": 2,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ne",
+      "name": "Neon",
+      "number": 10,
+      "period": 2,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Na",
+      "name": "Sodium",
+      "number": 11,
+      "period": 3,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Mg",
+      "name": "Magnesium",
+      "number": 12,
+      "period": 3,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Al",
+      "name": "Aluminum",
+      "number": 13,
+      "period": 3,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Si",
+      "name": "Silicon",
+      "number": 14,
+      "period": 3,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "P",
+      "name": "Phosphorus",
+      "number": 15,
+      "period": 3,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "S",
+      "name": "Sulfur",
+      "number": 16,
+      "period": 3,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cl",
+      "name": "Chlorine",
+      "number": 17,
+      "period": 3,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ar",
+      "name": "Argon",
+      "number": 18,
+      "period": 3,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "K",
+      "name": "Potassium",
+      "number": 19,
+      "period": 4,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ca",
+      "name": "Calcium",
+      "number": 20,
+      "period": 4,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Sc",
+      "name": "Scandium",
+      "number": 21,
+      "period": 4,
+      "group": 3,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ti",
+      "name": "Titanium",
+      "number": 22,
+      "period": 4,
+      "group": 4,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "V",
+      "name": "Vanadium",
+      "number": 23,
+      "period": 4,
+      "group": 5,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cr",
+      "name": "Chromium",
+      "number": 24,
+      "period": 4,
+      "group": 6,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Mn",
+      "name": "Manganese",
+      "number": 25,
+      "period": 4,
+      "group": 7,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Fe",
+      "name": "Iron",
+      "number": 26,
+      "period": 4,
+      "group": 8,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Co",
+      "name": "Cobalt",
+      "number": 27,
+      "period": 4,
+      "group": 9,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ni",
+      "name": "Nickel",
+      "number": 28,
+      "period": 4,
+      "group": 10,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cu",
+      "name": "Copper",
+      "number": 29,
+      "period": 4,
+      "group": 11,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Zn",
+      "name": "Zinc",
+      "number": 30,
+      "period": 4,
+      "group": 12,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ga",
+      "name": "Gallium",
+      "number": 31,
+      "period": 4,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ge",
+      "name": "Germanium",
+      "number": 32,
+      "period": 4,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "As",
+      "name": "Arsenic",
+      "number": 33,
+      "period": 4,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Se",
+      "name": "Selenium",
+      "number": 34,
+      "period": 4,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Br",
+      "name": "Bromine",
+      "number": 35,
+      "period": 4,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Kr",
+      "name": "Krypton",
+      "number": 36,
+      "period": 4,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Rb",
+      "name": "Rubidium",
+      "number": 37,
+      "period": 5,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Sr",
+      "name": "Strontium",
+      "number": 38,
+      "period": 5,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Y",
+      "name": "Yttrium",
+      "number": 39,
+      "period": 5,
+      "group": 3,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Zr",
+      "name": "Zirconium",
+      "number": 40,
+      "period": 5,
+      "group": 4,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Nb",
+      "name": "Niobium",
+      "number": 41,
+      "period": 5,
+      "group": 5,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Mo",
+      "name": "Molybdenum",
+      "number": 42,
+      "period": 5,
+      "group": 6,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Tc",
+      "name": "Technetium",
+      "number": 43,
+      "period": 5,
+      "group": 7,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ru",
+      "name": "Ruthenium",
+      "number": 44,
+      "period": 5,
+      "group": 8,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Rh",
+      "name": "Rhodium",
+      "number": 45,
+      "period": 5,
+      "group": 9,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Pd",
+      "name": "Palladium",
+      "number": 46,
+      "period": 5,
+      "group": 10,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ag",
+      "name": "Silver",
+      "number": 47,
+      "period": 5,
+      "group": 11,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cd",
+      "name": "Cadmium",
+      "number": 48,
+      "period": 5,
+      "group": 12,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "In",
+      "name": "Indium",
+      "number": 49,
+      "period": 5,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Sn",
+      "name": "Tin",
+      "number": 50,
+      "period": 5,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Sb",
+      "name": "Antimony",
+      "number": 51,
+      "period": 5,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Te",
+      "name": "Tellurium",
+      "number": 52,
+      "period": 5,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "I",
+      "name": "Iodine",
+      "number": 53,
+      "period": 5,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Xe",
+      "name": "Xenon",
+      "number": 54,
+      "period": 5,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cs",
+      "name": "Cesium",
+      "number": 55,
+      "period": 6,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ba",
+      "name": "Barium",
+      "number": 56,
+      "period": 6,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "La",
+      "name": "Lanthanum",
+      "number": 57,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 0
+    },
+    {
+      "symbol": "Ce",
+      "name": "Cerium",
+      "number": 58,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 1
+    },
+    {
+      "symbol": "Pr",
+      "name": "Praseodymium",
+      "number": 59,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 2
+    },
+    {
+      "symbol": "Nd",
+      "name": "Neodymium",
+      "number": 60,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 3
+    },
+    {
+      "symbol": "Pm",
+      "name": "Promethium",
+      "number": 61,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 4
+    },
+    {
+      "symbol": "Sm",
+      "name": "Samarium",
+      "number": 62,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 5
+    },
+    {
+      "symbol": "Eu",
+      "name": "Europium",
+      "number": 63,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 6
+    },
+    {
+      "symbol": "Gd",
+      "name": "Gadolinium",
+      "number": 64,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 7
+    },
+    {
+      "symbol": "Tb",
+      "name": "Terbium",
+      "number": 65,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 8
+    },
+    {
+      "symbol": "Dy",
+      "name": "Dysprosium",
+      "number": 66,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 9
+    },
+    {
+      "symbol": "Ho",
+      "name": "Holmium",
+      "number": 67,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 10
+    },
+    {
+      "symbol": "Er",
+      "name": "Erbium",
+      "number": 68,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 11
+    },
+    {
+      "symbol": "Tm",
+      "name": "Thulium",
+      "number": 69,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 12
+    },
+    {
+      "symbol": "Yb",
+      "name": "Ytterbium",
+      "number": 70,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 13
+    },
+    {
+      "symbol": "Lu",
+      "name": "Lutetium",
+      "number": 71,
+      "period": 6,
+      "group": null,
+      "series": "lanthanide",
+      "series_column": 14
+    },
+    {
+      "symbol": "Hf",
+      "name": "Hafnium",
+      "number": 72,
+      "period": 6,
+      "group": 4,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ta",
+      "name": "Tantalum",
+      "number": 73,
+      "period": 6,
+      "group": 5,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "W",
+      "name": "Tungsten",
+      "number": 74,
+      "period": 6,
+      "group": 6,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Re",
+      "name": "Rhenium",
+      "number": 75,
+      "period": 6,
+      "group": 7,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Os",
+      "name": "Osmium",
+      "number": 76,
+      "period": 6,
+      "group": 8,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ir",
+      "name": "Iridium",
+      "number": 77,
+      "period": 6,
+      "group": 9,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Pt",
+      "name": "Platinum",
+      "number": 78,
+      "period": 6,
+      "group": 10,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Au",
+      "name": "Gold",
+      "number": 79,
+      "period": 6,
+      "group": 11,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Hg",
+      "name": "Mercury",
+      "number": 80,
+      "period": 6,
+      "group": 12,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Tl",
+      "name": "Thallium",
+      "number": 81,
+      "period": 6,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Pb",
+      "name": "Lead",
+      "number": 82,
+      "period": 6,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Bi",
+      "name": "Bismuth",
+      "number": 83,
+      "period": 6,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Po",
+      "name": "Polonium",
+      "number": 84,
+      "period": 6,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "At",
+      "name": "Astatine",
+      "number": 85,
+      "period": 6,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Rn",
+      "name": "Radon",
+      "number": 86,
+      "period": 6,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Fr",
+      "name": "Francium",
+      "number": 87,
+      "period": 7,
+      "group": 1,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ra",
+      "name": "Radium",
+      "number": 88,
+      "period": 7,
+      "group": 2,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ac",
+      "name": "Actinium",
+      "number": 89,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 0
+    },
+    {
+      "symbol": "Th",
+      "name": "Thorium",
+      "number": 90,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 1
+    },
+    {
+      "symbol": "Pa",
+      "name": "Protactinium",
+      "number": 91,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 2
+    },
+    {
+      "symbol": "U",
+      "name": "Uranium",
+      "number": 92,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 3
+    },
+    {
+      "symbol": "Np",
+      "name": "Neptunium",
+      "number": 93,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 4
+    },
+    {
+      "symbol": "Pu",
+      "name": "Plutonium",
+      "number": 94,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 5
+    },
+    {
+      "symbol": "Am",
+      "name": "Americium",
+      "number": 95,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 6
+    },
+    {
+      "symbol": "Cm",
+      "name": "Curium",
+      "number": 96,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 7
+    },
+    {
+      "symbol": "Bk",
+      "name": "Berkelium",
+      "number": 97,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 8
+    },
+    {
+      "symbol": "Cf",
+      "name": "Californium",
+      "number": 98,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 9
+    },
+    {
+      "symbol": "Es",
+      "name": "Einsteinium",
+      "number": 99,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 10
+    },
+    {
+      "symbol": "Fm",
+      "name": "Fermium",
+      "number": 100,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 11
+    },
+    {
+      "symbol": "Md",
+      "name": "Mendelevium",
+      "number": 101,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 12
+    },
+    {
+      "symbol": "No",
+      "name": "Nobelium",
+      "number": 102,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 13
+    },
+    {
+      "symbol": "Lr",
+      "name": "Lawrencium",
+      "number": 103,
+      "period": 7,
+      "group": null,
+      "series": "actinide",
+      "series_column": 14
+    },
+    {
+      "symbol": "Rf",
+      "name": "Rutherfordium",
+      "number": 104,
+      "period": 7,
+      "group": 4,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Db",
+      "name": "Dubnium",
+      "number": 105,
+      "period": 7,
+      "group": 5,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Sg",
+      "name": "Seaborgium",
+      "number": 106,
+      "period": 7,
+      "group": 6,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Bh",
+      "name": "Bohrium",
+      "number": 107,
+      "period": 7,
+      "group": 7,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Hs",
+      "name": "Hassium",
+      "number": 108,
+      "period": 7,
+      "group": 8,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Mt",
+      "name": "Meitnerium",
+      "number": 109,
+      "period": 7,
+      "group": 9,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ds",
+      "name": "Darmstadtium",
+      "number": 110,
+      "period": 7,
+      "group": 10,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Rg",
+      "name": "Roentgenium",
+      "number": 111,
+      "period": 7,
+      "group": 11,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Cn",
+      "name": "Copernicium",
+      "number": 112,
+      "period": 7,
+      "group": 12,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Nh",
+      "name": "Nihonium",
+      "number": 113,
+      "period": 7,
+      "group": 13,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Fl",
+      "name": "Flerovium",
+      "number": 114,
+      "period": 7,
+      "group": 14,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Mc",
+      "name": "Moscovium",
+      "number": 115,
+      "period": 7,
+      "group": 15,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Lv",
+      "name": "Livermorium",
+      "number": 116,
+      "period": 7,
+      "group": 16,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Ts",
+      "name": "Tennessine",
+      "number": 117,
+      "period": 7,
+      "group": 17,
+      "series": null,
+      "series_column": null
+    },
+    {
+      "symbol": "Og",
+      "name": "Oganesson",
+      "number": 118,
+      "period": 7,
+      "group": 18,
+      "series": null,
+      "series_column": null
+    }
+  ]
+}

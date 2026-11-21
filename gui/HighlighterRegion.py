@@ -4,17 +4,11 @@ import re
 import tkinter as tk
 from tkinter import ttk
 from gui.CreateTooltip import CreateTooltip
+from gui.PeriodicTablePicker import PeriodicTablePicker, ELEMENT_SYMBOLS
 from gui import Styles
 
-ELEMENTS = { #dictionary containing the atomic symbol of all 118 elements in the periodic table
-    "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar",
-    "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr",
-    "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe",
-    "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu",
-    "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn",
-    "Fr", "Ra", "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr",
-    "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
-}
+# Every valid element symbol (from external_data/elements.json), used to validate typed atom labels.
+ELEMENTS = set(ELEMENT_SYMBOLS)
 
 BONDS = {'_', '-', '=', '%', '#'}
 
@@ -44,7 +38,6 @@ class HighlighterRegion(object):
         self.var_customThreshold = tk.BooleanVar(value=False)
         
         # to be able to add or remove customizable bond thresolds
-        self.elements_list = sorted(ELEMENTS)
         self.bond_orders = [0, 1, 2, 3]
         self.threshold_rows = []
 
@@ -263,8 +256,9 @@ class HighlighterRegion(object):
         lbl_thr = tk.Label(row_frame, text="Threshold (Å)", bg=Styles.PANEL_BG, fg=Styles.TEXT_FG)
 
         # Read-only dropdowns (Combobox)
-        cb_a1 = ttk.Combobox(row_frame, textvariable=var_a1, values=self.elements_list, width=6, state="readonly")
-        cb_a2 = ttk.Combobox(row_frame, textvariable=var_a2, values=self.elements_list, width=6, state="readonly")
+        # Periodic table pickers (click-only, so only valid symbols can be chosen)
+        cb_a1 = PeriodicTablePicker(row_frame, var_a1, title="Atom 1 element", width=5)
+        cb_a2 = PeriodicTablePicker(row_frame, var_a2, title="Atom 2 element", width=5)
         cb_order = ttk.Combobox(row_frame, textvariable=var_order, values=[str(x) for x in self.bond_orders],
                                 width=3, state="readonly")
 

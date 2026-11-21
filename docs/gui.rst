@@ -53,6 +53,13 @@ Create Tooltip Module
    :undoc-members:
    :show-inheritance:
 
+Data Paths Module
+-----------------
+.. automodule:: DataPaths
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Highlighter Region Module
 -------------------------
 .. automodule:: HighlighterRegion
@@ -113,6 +120,13 @@ Labeled Combo Row Module
 Output Region Module
 --------------------
 .. automodule:: OutputRegion
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Periodic Table Picker Module
+----------------------------
+.. automodule:: PeriodicTablePicker
    :members:
    :undoc-members:
    :show-inheritance:

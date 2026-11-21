@@ -4,16 +4,7 @@ from tkinter import ttk
 from gui.CreateTooltip import CreateTooltip
 from gui.LabeledComboRow import LabeledComboRow
 from gui.RepeatableRowGroup import RepeatableRowGroup
-
-ELEMENTS_LIST = sorted([
-    "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar",
-    "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Se", "Br", "Kr",
-    "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "I", "Xe",
-    "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu",
-    "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi", "Po", "At", "Rn",
-    "Fr", "Ra", "Ac", "Th", "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm", "Md", "No", "Lr",
-    "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds", "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
-])
+from gui.PeriodicTablePicker import PeriodicTablePicker
 
 SECTION_HEADER_FONT = ("Helvetica", 9, "bold")
 
@@ -376,11 +367,11 @@ class UnitCellRegion(object):
             self._remove_all_center_rows()
 
     def add_center_atom(self):
-        """Add a new row with an element combobox for a center atom type."""
+        """Add a new row with a periodic table picker for a center atom type."""
         var = tk.StringVar(value="V")
         row_frame = tk.Frame(master=self.frm_polyhedra_rows, bg="#e0e0e0")
         lbl = tk.Label(row_frame, text="Center:", bg="#e0e0e0", fg='black')
-        cb = ttk.Combobox(row_frame, textvariable=var, values=ELEMENTS_LIST, width=6, state="readonly")
+        cb = PeriodicTablePicker(row_frame, var, title="Polyhedron center element", width=5)
         CreateTooltip(cb, "Select the element type that acts as the polyhedron center")
         lbl.grid(row=0, column=0, padx=(0, 4))
         cb.grid(row=0, column=1)

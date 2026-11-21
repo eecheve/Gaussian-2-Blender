@@ -489,6 +489,10 @@ class TheorChem2BlenderTabSystem:
             print("Conversion aborted: input validation failed. Check the console for details.")
             return
 
+        if not self.ion_rows_valid():
+            print("Conversion aborted: fix the Ions tab entries listed above.")
+            return
+
         is_ionic, unit_cell, ion_list = self.assign_ionic_params()
 
         # (i_name, o_name) pairs to convert, one Blender run at a time - see
@@ -541,6 +545,34 @@ class TheorChem2BlenderTabSystem:
                 return False
         return True
     
+    def ion_rows_valid(self):
+        """
+        Checks the Ions tab before converting (only when "check for ionic
+        radii" is on): every row must have an element and a (charge,
+        coordination) pair, and each element may be listed only once.
+        Problems are printed to the console.
+
+        :return: (bool) True if the rows can be sent to Blender.
+        """
+        if self.ion_region.int_hasIons.get() != 1:
+            return True
+        valid = True
+        seen = set()
+        for number, ion in enumerate(self.ion_region.lst_ions, start=1):
+            selection = ion.get_selection()
+            if selection is None:
+                print(f"Ions tab, row {number}: choose an element and a (charge, coordination) pair, "
+                      "or remove the row.")
+                valid = False
+                continue
+            element = selection[0]
+            if element in seen:
+                print(f"Ions tab, row {number}: {element} is already listed. Each element can only be "
+                      "specified once.")
+                valid = False
+            seen.add(element)
+        return valid
+
     def assign_ionic_params(self):
         """
         Retrieves the ionic parameters for molecular conversion, ready to be
@@ -560,10 +592,13 @@ class TheorChem2BlenderTabSystem:
         if is_ionic == 1:
             is_ionic = "1"
             for ion in self.ion_region.lst_ions:
-                charge, coordination = ion.var_chargeCoord.get().strip("()").split(",")
+                selection = ion.get_selection()  # validated by ion_rows_valid()
+                if selection is None:
+                    continue
+                element, charge, coordination = selection
                 ion_list.append({
-                    "element": ion.var_element.get(),
-                    "charge": charge,
+                    "element": element,
+                    "charge": str(charge),
                     "coordination": coordination,
                 })
         else:
