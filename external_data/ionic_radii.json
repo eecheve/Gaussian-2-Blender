@@ -1,0 +1,2682 @@
+{
+  "_about": [
+    "Single source of truth for ionic radii, read by the GUI (gui/Ionic.py) and Blender (scripts/Atom_Data.py).",
+    "Values: Shannon effective ionic radii in Angstrom (R. D. Shannon, Acta Cryst. A32, 751-767, 1976).",
+    "coordination: Roman numeral coordination number; suffixes SQ = square planar, PY = pyramidal, -hs/-ls = high/low spin.",
+    "An element with an empty list has no ionic radii; the GUI shows it as unavailable and Blender renders it with its covalent radius."
+  ],
+  "elements": {
+    "Ac": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.12
+      }
+    ],
+    "Ag": [
+      {
+        "charge": 1,
+        "coordination": "II",
+        "radius": 0.67
+      },
+      {
+        "charge": 1,
+        "coordination": "IV",
+        "radius": 1
+      },
+      {
+        "charge": 1,
+        "coordination": "IVSQ",
+        "radius": 1.02
+      },
+      {
+        "charge": 1,
+        "coordination": "V",
+        "radius": 1.09
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.15
+      },
+      {
+        "charge": 1,
+        "coordination": "VII",
+        "radius": 1.22
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.28
+      },
+      {
+        "charge": 2,
+        "coordination": "IVSQ",
+        "radius": 0.79
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.94
+      },
+      {
+        "charge": 3,
+        "coordination": "IVSQ",
+        "radius": 0.67
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.75
+      }
+    ],
+    "Al": [
+      {
+        "charge": 3,
+        "coordination": "IV",
+        "radius": 0.39
+      },
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.48
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.535
+      }
+    ],
+    "Am": [
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.21
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.26
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.31
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.975
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.09
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.85
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.95
+      }
+    ],
+    "Ar": [],
+    "As": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.58
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.335
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.46
+      }
+    ],
+    "At": [
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.62
+      }
+    ],
+    "Au": [
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.37
+      },
+      {
+        "charge": 3,
+        "coordination": "IVSQ",
+        "radius": 0.68
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.85
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.57
+      }
+    ],
+    "B": [
+      {
+        "charge": 3,
+        "coordination": "III",
+        "radius": 0.01
+      },
+      {
+        "charge": 3,
+        "coordination": "IV",
+        "radius": 0.11
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.27
+      }
+    ],
+    "Ba": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.35
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.38
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.42
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.47
+      },
+      {
+        "charge": 2,
+        "coordination": "X",
+        "radius": 1.52
+      },
+      {
+        "charge": 2,
+        "coordination": "XI",
+        "radius": 1.57
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.61
+      }
+    ],
+    "Be": [
+      {
+        "charge": 2,
+        "coordination": "III",
+        "radius": 0.16
+      },
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.27
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.45
+      }
+    ],
+    "Bh": [],
+    "Bi": [
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.96
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.03
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.17
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.76
+      }
+    ],
+    "Bk": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.96
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.83
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.93
+      }
+    ],
+    "Br": [
+      {
+        "charge": -1,
+        "coordination": "VI",
+        "radius": 1.96
+      },
+      {
+        "charge": 3,
+        "coordination": "IVSQ",
+        "radius": 0.59
+      },
+      {
+        "charge": 5,
+        "coordination": "IIIPY",
+        "radius": 0.31
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.25
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.39
+      }
+    ],
+    "C": [
+      {
+        "charge": 4,
+        "coordination": "III",
+        "radius": 0.08
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.15
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.16
+      }
+    ],
+    "Ca": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.06
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.12
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.18
+      },
+      {
+        "charge": 2,
+        "coordination": "X",
+        "radius": 1.23
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.34
+      }
+    ],
+    "Cd": [
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.78
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.87
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.95
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.03
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.1
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.31
+      }
+    ],
+    "Ce": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.01
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 1.07
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.143
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.196
+      },
+      {
+        "charge": 3,
+        "coordination": "X",
+        "radius": 1.25
+      },
+      {
+        "charge": 3,
+        "coordination": "XII",
+        "radius": 1.34
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.87
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.97
+      },
+      {
+        "charge": 4,
+        "coordination": "X",
+        "radius": 1.07
+      },
+      {
+        "charge": 4,
+        "coordination": "XII",
+        "radius": 1.14
+      }
+    ],
+    "Cf": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.95
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.821
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.92
+      }
+    ],
+    "Cl": [
+      {
+        "charge": -1,
+        "coordination": "VI",
+        "radius": 1.81
+      },
+      {
+        "charge": 5,
+        "coordination": "IIIPY",
+        "radius": 0.12
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.08
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.27
+      }
+    ],
+    "Cm": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.97
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.85
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.95
+      }
+    ],
+    "Cn": [],
+    "Co": [
+      {
+        "charge": 2,
+        "coordination": "IV-hs",
+        "radius": 0.58
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.67
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-ls",
+        "radius": 0.65
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-hs",
+        "radius": 0.745
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 0.9
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-ls",
+        "radius": 0.545
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-hs",
+        "radius": 0.61
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.4
+      },
+      {
+        "charge": 4,
+        "coordination": "VI-hs",
+        "radius": 0.53
+      }
+    ],
+    "Cr": [
+      {
+        "charge": 2,
+        "coordination": "VI-ls",
+        "radius": 0.73
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-hs",
+        "radius": 0.8
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.615
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.41
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.55
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.345
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.49
+      },
+      {
+        "charge": 5,
+        "coordination": "VIII",
+        "radius": 0.57
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.26
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.44
+      }
+    ],
+    "Cs": [
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.67
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.74
+      },
+      {
+        "charge": 1,
+        "coordination": "IX",
+        "radius": 1.78
+      },
+      {
+        "charge": 1,
+        "coordination": "X",
+        "radius": 1.81
+      },
+      {
+        "charge": 1,
+        "coordination": "XI",
+        "radius": 1.85
+      },
+      {
+        "charge": 1,
+        "coordination": "XII",
+        "radius": 1.88
+      }
+    ],
+    "Cu": [
+      {
+        "charge": 1,
+        "coordination": "II",
+        "radius": 0.46
+      },
+      {
+        "charge": 1,
+        "coordination": "IV",
+        "radius": 0.6
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 0.77
+      },
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.57
+      },
+      {
+        "charge": 2,
+        "coordination": "IVSQ",
+        "radius": 0.57
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.65
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.73
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-ls",
+        "radius": 0.54
+      }
+    ],
+    "Db": [],
+    "Ds": [],
+    "Dy": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.07
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.13
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.19
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.912
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 0.97
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.027
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.083
+      }
+    ],
+    "Er": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.89
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 0.945
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.004
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.062
+      }
+    ],
+    "Es": [],
+    "Eu": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.17
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.2
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.25
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.3
+      },
+      {
+        "charge": 2,
+        "coordination": "X",
+        "radius": 1.35
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.947
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 1.01
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.066
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.12
+      }
+    ],
+    "F": [
+      {
+        "charge": -1,
+        "coordination": "II",
+        "radius": 1.285
+      },
+      {
+        "charge": -1,
+        "coordination": "III",
+        "radius": 1.3
+      },
+      {
+        "charge": -1,
+        "coordination": "IV",
+        "radius": 1.31
+      },
+      {
+        "charge": -1,
+        "coordination": "VI",
+        "radius": 1.33
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.08
+      }
+    ],
+    "Fe": [
+      {
+        "charge": 2,
+        "coordination": "IV-hs",
+        "radius": 0.63
+      },
+      {
+        "charge": 2,
+        "coordination": "IVSQ-hs",
+        "radius": 0.64
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-ls",
+        "radius": 0.61
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-hs",
+        "radius": 0.78
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII-hs",
+        "radius": 0.92
+      },
+      {
+        "charge": 3,
+        "coordination": "IV-hs",
+        "radius": 0.49
+      },
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.58
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-ls",
+        "radius": 0.55
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-hs",
+        "radius": 0.645
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII-hs",
+        "radius": 0.78
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.585
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.25
+      }
+    ],
+    "Fl": [],
+    "Fm": [],
+    "Fr": [
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.8
+      }
+    ],
+    "Ga": [
+      {
+        "charge": 3,
+        "coordination": "IV",
+        "radius": 0.47
+      },
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.55
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.62
+      }
+    ],
+    "Gd": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.938
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 1
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.053
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.107
+      }
+    ],
+    "Ge": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.73
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.39
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.53
+      }
+    ],
+    "H": [
+      {
+        "charge": 1,
+        "coordination": "I",
+        "radius": 0.38
+      },
+      {
+        "charge": 1,
+        "coordination": "II",
+        "radius": 0.18
+      }
+    ],
+    "He": [],
+    "Hf": [
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.58
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.71
+      },
+      {
+        "charge": 4,
+        "coordination": "VII",
+        "radius": 0.76
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.83
+      }
+    ],
+    "Hg": [
+      {
+        "charge": 1,
+        "coordination": "III",
+        "radius": 0.97
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.19
+      },
+      {
+        "charge": 2,
+        "coordination": "II",
+        "radius": 0.69
+      },
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.96
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.02
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.14
+      }
+    ],
+    "Ho": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.901
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.015
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.072
+      },
+      {
+        "charge": 3,
+        "coordination": "X",
+        "radius": 1.12
+      }
+    ],
+    "Hs": [],
+    "I": [
+      {
+        "charge": -1,
+        "coordination": "VI",
+        "radius": 2.2
+      },
+      {
+        "charge": 5,
+        "coordination": "IIIPY",
+        "radius": 0.44
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.95
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.42
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.53
+      }
+    ],
+    "In": [
+      {
+        "charge": 3,
+        "coordination": "IV",
+        "radius": 0.62
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.8
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.92
+      }
+    ],
+    "Ir": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.68
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.625
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.57
+      }
+    ],
+    "K": [
+      {
+        "charge": 1,
+        "coordination": "IV",
+        "radius": 1.37
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.38
+      },
+      {
+        "charge": 1,
+        "coordination": "VII",
+        "radius": 1.46
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.51
+      },
+      {
+        "charge": 1,
+        "coordination": "IX",
+        "radius": 1.55
+      },
+      {
+        "charge": 1,
+        "coordination": "X",
+        "radius": 1.59
+      },
+      {
+        "charge": 1,
+        "coordination": "XII",
+        "radius": 1.64
+      }
+    ],
+    "Kr": [],
+    "La": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.032
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 1.1
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.16
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.216
+      },
+      {
+        "charge": 3,
+        "coordination": "X",
+        "radius": 1.27
+      },
+      {
+        "charge": 3,
+        "coordination": "XII",
+        "radius": 1.36
+      }
+    ],
+    "Li": [
+      {
+        "charge": 1,
+        "coordination": "IV",
+        "radius": 0.59
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 0.76
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 0.92
+      }
+    ],
+    "Lr": [],
+    "Lu": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.861
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.977
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.032
+      }
+    ],
+    "Lv": [],
+    "Mc": [],
+    "Md": [],
+    "Mg": [
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.57
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.66
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.72
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 0.89
+      }
+    ],
+    "Mn": [
+      {
+        "charge": 2,
+        "coordination": "IV-hs",
+        "radius": 0.66
+      },
+      {
+        "charge": 2,
+        "coordination": "V-hs",
+        "radius": 0.75
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-hs",
+        "radius": 0.83
+      },
+      {
+        "charge": 2,
+        "coordination": "VI-ls",
+        "radius": 0.67
+      },
+      {
+        "charge": 2,
+        "coordination": "VII-hs",
+        "radius": 0.9
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 0.96
+      },
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.58
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-ls",
+        "radius": 0.58
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-hs",
+        "radius": 0.645
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.39
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.53
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.33
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.255
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.25
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.46
+      }
+    ],
+    "Mo": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.69
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.65
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.46
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.61
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.41
+      },
+      {
+        "charge": 6,
+        "coordination": "V",
+        "radius": 0.5
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.59
+      },
+      {
+        "charge": 6,
+        "coordination": "VII",
+        "radius": 0.73
+      }
+    ],
+    "Mt": [],
+    "N": [
+      {
+        "charge": -3,
+        "coordination": "IV",
+        "radius": 1.46
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.16
+      },
+      {
+        "charge": 5,
+        "coordination": "III",
+        "radius": 0.104
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.13
+      }
+    ],
+    "Na": [
+      {
+        "charge": 1,
+        "coordination": "IV",
+        "radius": 0.99
+      },
+      {
+        "charge": 1,
+        "coordination": "V",
+        "radius": 1
+      },
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.02
+      },
+      {
+        "charge": 1,
+        "coordination": "VII",
+        "radius": 1.12
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.18
+      },
+      {
+        "charge": 1,
+        "coordination": "IX",
+        "radius": 1.24
+      },
+      {
+        "charge": 1,
+        "coordination": "XII",
+        "radius": 1.39
+      }
+    ],
+    "Nb": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.72
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.68
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.79
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.48
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.64
+      },
+      {
+        "charge": 5,
+        "coordination": "VII",
+        "radius": 0.69
+      },
+      {
+        "charge": 5,
+        "coordination": "VIII",
+        "radius": 0.74
+      }
+    ],
+    "Nd": [
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.29
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.35
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.983
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.109
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.163
+      },
+      {
+        "charge": 3,
+        "coordination": "XII",
+        "radius": 1.27
+      }
+    ],
+    "Ne": [],
+    "Nh": [],
+    "Ni": [
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.55
+      },
+      {
+        "charge": 2,
+        "coordination": "IVSQ",
+        "radius": 0.49
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.63
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.69
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-ls",
+        "radius": 0.56
+      },
+      {
+        "charge": 3,
+        "coordination": "VI-hs",
+        "radius": 0.6
+      },
+      {
+        "charge": 4,
+        "coordination": "VI-ls",
+        "radius": 0.48
+      }
+    ],
+    "No": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.1
+      }
+    ],
+    "Np": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.1
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.01
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.87
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.98
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.75
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.72
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.71
+      }
+    ],
+    "O": [
+      {
+        "charge": -2,
+        "coordination": "II",
+        "radius": 1.35
+      },
+      {
+        "charge": -2,
+        "coordination": "III",
+        "radius": 1.36
+      },
+      {
+        "charge": -2,
+        "coordination": "IV",
+        "radius": 1.38
+      },
+      {
+        "charge": -2,
+        "coordination": "VI",
+        "radius": 1.4
+      },
+      {
+        "charge": -2,
+        "coordination": "VIII",
+        "radius": 1.42
+      }
+    ],
+    "Og": [],
+    "Os": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.63
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.575
+      },
+      {
+        "charge": 6,
+        "coordination": "V",
+        "radius": 0.49
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.545
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.525
+      },
+      {
+        "charge": 8,
+        "coordination": "IV",
+        "radius": 0.39
+      }
+    ],
+    "P": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.44
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.17
+      },
+      {
+        "charge": 5,
+        "coordination": "V",
+        "radius": 0.29
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.38
+      }
+    ],
+    "Pa": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.04
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.9
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 1.01
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.78
+      },
+      {
+        "charge": 5,
+        "coordination": "VIII",
+        "radius": 0.91
+      },
+      {
+        "charge": 5,
+        "coordination": "IX",
+        "radius": 0.95
+      }
+    ],
+    "Pb": [
+      {
+        "charge": 2,
+        "coordination": "IVPY",
+        "radius": 0.98
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.19
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.23
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.29
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.35
+      },
+      {
+        "charge": 2,
+        "coordination": "X",
+        "radius": 1.4
+      },
+      {
+        "charge": 2,
+        "coordination": "XI",
+        "radius": 1.45
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.49
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.65
+      },
+      {
+        "charge": 4,
+        "coordination": "V",
+        "radius": 0.73
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.775
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.94
+      }
+    ],
+    "Pd": [
+      {
+        "charge": 1,
+        "coordination": "II",
+        "radius": 0.59
+      },
+      {
+        "charge": 2,
+        "coordination": "IVSQ",
+        "radius": 0.64
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.86
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.76
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.615
+      }
+    ],
+    "Pm": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.97
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.093
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.144
+      }
+    ],
+    "Po": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.94
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 1.08
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.67
+      }
+    ],
+    "Pr": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.99
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.126
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.179
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.85
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.96
+      }
+    ],
+    "Pt": [
+      {
+        "charge": 2,
+        "coordination": "IVSQ",
+        "radius": 0.6
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.8
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.625
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.57
+      }
+    ],
+    "Pu": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.86
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.96
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.74
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.71
+      }
+    ],
+    "Ra": [
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.48
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.7
+      }
+    ],
+    "Rb": [
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.52
+      },
+      {
+        "charge": 1,
+        "coordination": "VII",
+        "radius": 1.56
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.61
+      },
+      {
+        "charge": 1,
+        "coordination": "IX",
+        "radius": 1.63
+      },
+      {
+        "charge": 1,
+        "coordination": "X",
+        "radius": 1.66
+      },
+      {
+        "charge": 1,
+        "coordination": "XI",
+        "radius": 1.69
+      },
+      {
+        "charge": 1,
+        "coordination": "XII",
+        "radius": 1.72
+      },
+      {
+        "charge": 1,
+        "coordination": "XIV",
+        "radius": 1.83
+      }
+    ],
+    "Re": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.63
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.58
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.55
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.38
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.53
+      }
+    ],
+    "Rf": [],
+    "Rg": [],
+    "Rh": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.665
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.6
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.55
+      }
+    ],
+    "Rn": [],
+    "Ru": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.68
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.62
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.565
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.38
+      },
+      {
+        "charge": 8,
+        "coordination": "IV",
+        "radius": 0.36
+      }
+    ],
+    "S": [
+      {
+        "charge": -2,
+        "coordination": "VI",
+        "radius": 1.84
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.37
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.12
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.29
+      }
+    ],
+    "Sb": [
+      {
+        "charge": 3,
+        "coordination": "IVPY",
+        "radius": 0.76
+      },
+      {
+        "charge": 3,
+        "coordination": "V",
+        "radius": 0.8
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.76
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.6
+      }
+    ],
+    "Sc": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.745
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.87
+      }
+    ],
+    "Se": [
+      {
+        "charge": -2,
+        "coordination": "VI",
+        "radius": 1.98
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.5
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.28
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.42
+      }
+    ],
+    "Sg": [],
+    "Si": [
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.26
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.4
+      }
+    ],
+    "Sm": [
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.22
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.27
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.32
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.958
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 1.02
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.079
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.132
+      },
+      {
+        "charge": 3,
+        "coordination": "XII",
+        "radius": 1.24
+      }
+    ],
+    "Sn": [
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.55
+      },
+      {
+        "charge": 4,
+        "coordination": "V",
+        "radius": 0.62
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.69
+      },
+      {
+        "charge": 4,
+        "coordination": "VII",
+        "radius": 0.75
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.81
+      }
+    ],
+    "Sr": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.18
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.21
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.26
+      },
+      {
+        "charge": 2,
+        "coordination": "IX",
+        "radius": 1.31
+      },
+      {
+        "charge": 2,
+        "coordination": "X",
+        "radius": 1.36
+      },
+      {
+        "charge": 2,
+        "coordination": "XII",
+        "radius": 1.44
+      }
+    ],
+    "Ta": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.72
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.68
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.64
+      },
+      {
+        "charge": 5,
+        "coordination": "VII",
+        "radius": 0.69
+      },
+      {
+        "charge": 5,
+        "coordination": "VIII",
+        "radius": 0.74
+      }
+    ],
+    "Tb": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.923
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 0.98
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.04
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.095
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.76
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.88
+      }
+    ],
+    "Tc": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.645
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.6
+      },
+      {
+        "charge": 7,
+        "coordination": "IV",
+        "radius": 0.37
+      },
+      {
+        "charge": 7,
+        "coordination": "VI",
+        "radius": 0.56
+      }
+    ],
+    "Te": [
+      {
+        "charge": -2,
+        "coordination": "VI",
+        "radius": 2.21
+      },
+      {
+        "charge": 4,
+        "coordination": "III",
+        "radius": 0.52
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.66
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.97
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.43
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.56
+      }
+    ],
+    "Th": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.94
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 1.05
+      },
+      {
+        "charge": 4,
+        "coordination": "IX",
+        "radius": 1.09
+      },
+      {
+        "charge": 4,
+        "coordination": "X",
+        "radius": 1.13
+      },
+      {
+        "charge": 4,
+        "coordination": "XI",
+        "radius": 1.18
+      },
+      {
+        "charge": 4,
+        "coordination": "XII",
+        "radius": 1.21
+      }
+    ],
+    "Ti": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.86
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.67
+      },
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.42
+      },
+      {
+        "charge": 4,
+        "coordination": "V",
+        "radius": 0.51
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.605
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.74
+      }
+    ],
+    "Tl": [
+      {
+        "charge": 1,
+        "coordination": "VI",
+        "radius": 1.5
+      },
+      {
+        "charge": 1,
+        "coordination": "VIII",
+        "radius": 1.59
+      },
+      {
+        "charge": 1,
+        "coordination": "XII",
+        "radius": 1.7
+      },
+      {
+        "charge": 3,
+        "coordination": "IV",
+        "radius": 0.75
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.885
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.98
+      }
+    ],
+    "Tm": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.03
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.09
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.88
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.994
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.052
+      }
+    ],
+    "Ts": [],
+    "U": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 1.025
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.89
+      },
+      {
+        "charge": 4,
+        "coordination": "VII",
+        "radius": 0.95
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 1
+      },
+      {
+        "charge": 4,
+        "coordination": "IX",
+        "radius": 1.05
+      },
+      {
+        "charge": 4,
+        "coordination": "XII",
+        "radius": 1.17
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.76
+      },
+      {
+        "charge": 5,
+        "coordination": "VII",
+        "radius": 0.84
+      },
+      {
+        "charge": 6,
+        "coordination": "II",
+        "radius": 0.45
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.52
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.73
+      },
+      {
+        "charge": 6,
+        "coordination": "VII",
+        "radius": 0.81
+      },
+      {
+        "charge": 6,
+        "coordination": "VIII",
+        "radius": 0.86
+      }
+    ],
+    "V": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.79
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.64
+      },
+      {
+        "charge": 4,
+        "coordination": "V",
+        "radius": 0.53
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.58
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.72
+      },
+      {
+        "charge": 5,
+        "coordination": "IV",
+        "radius": 0.355
+      },
+      {
+        "charge": 5,
+        "coordination": "V",
+        "radius": 0.46
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.54
+      }
+    ],
+    "W": [
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.66
+      },
+      {
+        "charge": 5,
+        "coordination": "VI",
+        "radius": 0.62
+      },
+      {
+        "charge": 6,
+        "coordination": "IV",
+        "radius": 0.42
+      },
+      {
+        "charge": 6,
+        "coordination": "V",
+        "radius": 0.51
+      },
+      {
+        "charge": 6,
+        "coordination": "VI",
+        "radius": 0.6
+      }
+    ],
+    "Xe": [
+      {
+        "charge": 8,
+        "coordination": "IV",
+        "radius": 0.4
+      },
+      {
+        "charge": 8,
+        "coordination": "VI",
+        "radius": 0.48
+      }
+    ],
+    "Y": [
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.9
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 0.96
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 1.019
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.075
+      }
+    ],
+    "Yb": [
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 1.02
+      },
+      {
+        "charge": 2,
+        "coordination": "VII",
+        "radius": 1.08
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 1.14
+      },
+      {
+        "charge": 3,
+        "coordination": "VI",
+        "radius": 0.868
+      },
+      {
+        "charge": 3,
+        "coordination": "VII",
+        "radius": 0.925
+      },
+      {
+        "charge": 3,
+        "coordination": "VIII",
+        "radius": 0.985
+      },
+      {
+        "charge": 3,
+        "coordination": "IX",
+        "radius": 1.042
+      }
+    ],
+    "Zn": [
+      {
+        "charge": 2,
+        "coordination": "IV",
+        "radius": 0.6
+      },
+      {
+        "charge": 2,
+        "coordination": "V",
+        "radius": 0.68
+      },
+      {
+        "charge": 2,
+        "coordination": "VI",
+        "radius": 0.74
+      },
+      {
+        "charge": 2,
+        "coordination": "VIII",
+        "radius": 0.9
+      }
+    ],
+    "Zr": [
+      {
+        "charge": 4,
+        "coordination": "IV",
+        "radius": 0.59
+      },
+      {
+        "charge": 4,
+        "coordination": "V",
+        "radius": 0.66
+      },
+      {
+        "charge": 4,
+        "coordination": "VI",
+        "radius": 0.72
+      },
+      {
+        "charge": 4,
+        "coordination": "VII",
+        "radius": 0.78
+      },
+      {
+        "charge": 4,
+        "coordination": "VIII",
+        "radius": 0.84
+      },
+      {
+        "charge": 4,
+        "coordination": "IX",
+        "radius": 0.89
+      }
+    ]
+  }
+}

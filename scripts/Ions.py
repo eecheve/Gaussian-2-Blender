@@ -1,111 +1,122 @@
-import bpy
-import sys
-import os
+"""
+Resolves the ionic radii the user picked in the Ions tab into one radius per
+element, and splits a structure's atoms into ions and regular atoms.
 
-from bpy import context
-import math
-from math import *
-import mathutils
+Replaces the original CreateIonDataFromInput / RemoveNonSpecifiedIons /
+GetIonDataFromInput / RemoveSpecifiedIonsFromElementDict / GetIonPositions
+chain. The key fix: each ion's radius is looked up only in its *own*
+element's table. The old lookup searched every specified element's table and
+kept the last match, so two ions sharing a charge and coordination (e.g.
+Ca2+ VI and Mg2+ VI in dolomite) both got the same radius.
 
-dir = os.path.dirname(bpy.data.filepath)
-if not dir in sys.path:
-    sys.path.append(dir)
-    
+Rules (also enforced in the GUI before conversion):
+- The same element may only be listed once -> ValueError (conversion stops).
+- An element that isn't in the structure -> WARNING, ignored.
+- A (charge, coordination) pair that doesn't exist for that element, or an
+  element with no ionic data -> WARNING, the element is rendered with its
+  covalent radius instead.
+
+Pure Python (no bpy), so it can be unit-tested outside Blender.
+"""
+import re
+
 import Atom_Data
 
-import importlib #<-- for end user in case they want to add functionality. 
-importlib.reload(Atom_Data)
+# Coordination labels written by older versions of the program (typos for
+# Shannon's VI high-spin / low-spin entries). Accepted and translated so old
+# configs keep working.
+LEGACY_COORDINATION = {"0-hs": "VI-hs", "0-ls": "VI-ls"}
 
-def CreateIonDataFromInput(ionInputList):
+
+def element_of(label):
     """
-    takes values in each entry of the ionInputList and makes a IonDataDict
+    Element symbol of an atom label, ignoring its index and any Blender
+    duplicate suffix: 'Ca01' -> 'Ca', 'Ca013.002' -> 'Ca', 'Ca' -> 'Ca'.
 
-    :param ionInputList: <list>(dict) list of ions to specify and their properties -
-                          each entry a dict with "element"/"charge"/"coordination" keys.
-    :return: dictionary<string, Ionic> dict of Ionic class wich contains info with no radius value
+    (Replaces the old ''.join(i for i in label if not i.isdigit()) idiom,
+    which turned 'Ca01.001' into 'Ca.'.)
+
+    :param label: (str) Atom label or bare symbol.
+    :return: (str) Element symbol.
     """
-    d = {}
-    for ionInput in ionInputList:
-        symbol = ionInput["element"]
-        charge = int(ionInput["charge"])
-        coordination = ionInput["coordination"]
-        d[symbol] = Atom_Data.Ionic(charge, coordination, 0.0)
-    return d
+    match = re.match(r"[A-Za-z]+", label.split('.')[0])
+    return match.group(0) if match else label
 
-def GetIonPositions(names_and_pos, ion_input):
+
+def normalize_coordination(coordination):
+    """Strips whitespace and maps legacy labels ('0-hs') to current ones ('VI-hs')."""
+    coordination = str(coordination).strip()
+    return LEGACY_COORDINATION.get(coordination, coordination)
+
+
+def warn(message):
+    """Console warning, formatted so it stands out in output.log."""
+    print(f"WARNING (ions): {message}")
+
+
+def resolve_ion_radii(ion_input_list, elements_present, ionic_table=None):
     """
-    :param names_and_pos: dict<string, Vector3> dictionary that contains the position of each labelled element present.
-    :param ion_input: dict<string, Ionic> dict of Ionic class wich contains info with no radius value
-    :return: dict<string, Vector3> refined dict with only the ions from the ion_input dict
+    Turns the Ions tab rows into {symbol: Ionic(charge, coordination, radius)}.
+
+    :param ion_input_list: (list[dict]) t2b_config.json "ions" rows, each
+                           {"element": "Ca", "charge": "2", "coordination": "VI"}.
+    :param elements_present: (list[str]) Element symbols in the structure.
+    :param ionic_table: (dict[str, list[Ionic]]) Defaults to Atom_Data.IonicRadii
+                        (loaded from external_data/ionic_radii.json).
+    :raises ValueError: if the same element is listed more than once.
+    :return: (dict[str, Ionic]) Only elements that resolved to a radius. Elements
+             missing here are rendered with their covalent radius.
     """
-    d = names_and_pos.copy()
-    for element_num in names_and_pos:
-        element = ''.join([i for i in element_num if not i.isdigit()]) #removes int from string
-        if element not in ion_input:
-            del d[element_num]
-    return d
+    if ionic_table is None:
+        ionic_table = Atom_Data.IonicRadii
+    present = set(elements_present)
 
-def RemoveNonSpecifiedIons(ion_dict, ion_input):
+    symbols = [str(row.get("element", "")).strip() for row in ion_input_list]
+    duplicates = sorted({s for s in symbols if symbols.count(s) > 1})
+    if duplicates:
+        raise ValueError(
+            "The same element was specified more than once in the Ions tab: "
+            f"{', '.join(duplicates)}. Specify each element only once.")
+
+    resolved = {}
+    for row, symbol in zip(ion_input_list, symbols):
+        coordination = normalize_coordination(row.get("coordination", ""))
+        try:
+            charge = int(str(row.get("charge", "")).strip())
+        except ValueError:
+            warn(f"{symbol}: invalid charge {row.get('charge')!r}; using its covalent radius instead.")
+            continue
+
+        if symbol not in present:
+            warn(f"{symbol}{charge:+d} ({coordination}) was specified but there is no {symbol} "
+                 "in this structure; ignored.")
+            continue
+
+        candidates = ionic_table.get(symbol, [])
+        match = next((ion for ion in candidates
+                      if ion.charge == charge and ion.coordination == coordination), None)
+        if match is None:
+            available = ", ".join(f"({ion.charge},{ion.coordination})" for ion in candidates) or "none"
+            warn(f"no ionic radius for {symbol}{charge:+d} with coordination {coordination} "
+                 f"(available: {available}); using its covalent radius instead.")
+            continue
+
+        resolved[symbol] = Atom_Data.Ionic(charge, coordination, match.radius)
+        print(f"4.1: {symbol}{charge:+d} ({coordination}) -> ionic radius {match.radius} A")
+    return resolved
+
+
+def split_by_ions(names_and_pos, ion_radii):
     """
-    removes from the ion dictionary the elements that were not specified in input list
+    Splits labelled atom positions into ions (elements with a resolved ionic
+    radius) and everything else.
 
-    :param ion_dict: <dictionary> contains the symbols and possible ion radii for all present elements,
-    :param ion_input: dict<string, Ionic> dict of Ionic class wich contains info with no radius value
-    :return: smaller dictionary
-    :raises [Error]: prints out an error if input list contains an ion not present in dictionary or if ion_input is empty
+    :param names_and_pos: (dict[str, Vector]) Atom label -> position.
+    :param ion_radii: (dict[str, Ionic]) Output of resolve_ion_radii.
+    :return: (tuple) (ion_positions, other_positions), both label -> position.
     """
-    d = {}
-    for ion_num in ion_dict:
-        ion = ''.join([i for i in ion_num if not i.isdigit()]) #removes int from string
-        if not ion_input:
-            print("Error: no ion specification received")
-            return ion_dict
-        else:
-            for entry in ion_input:
-                if entry in ion_dict:
-                    if entry == ion:
-                        d[ion] = ion_dict.get(ion)
-                else:
-                    print("Error: specified ion for",entry,"is not present in molecule, specification will be ignored")
-    return d
-
-def RemoveSpecifiedIonsFromElementDict(ion_dict, element_dict):
-    """
-    removes specified ions from dict of all elements present
-
-    :param ion_dict: dict<str:Ionic> contains the symbols and the possible radii for specified elements,
-    :param element_dict: dict<str:bpy.data.object>: dictionary off all elements present
-    :return: dict<str:Ionic> smaller dictionary
-    """
-    d = element_dict.copy()
-    for element_num in element_dict:
-        element = ''.join([i for i in element_num if not i.isdigit()]) #removes int from string
-        if element in ion_dict:
-            del d[element_num]
-    if len(d) == len(element_dict):
-        print("5: none of the specified ions is present in the molecule")
-    return d
-
-def GetIonDataFromInput(ion_data_dict, ion_input):
-    """
-    gets the correct ionic radii data set from the ionInputList for each element in ion_dict
-
-    :param ion_dict: dict<str:Ionic> contains the symbols and possible ionic radii for elements of interest
-    :param ion_input: dict<string:Ionic> dict of Ionic class wich contains info with no radius value
-    :return: dictionary<string, float>: Element symbol and their ionic radius
-    """
-    for ion in ion_input:
-        symbol = ion
-        charge = ion_input[ion].charge
-        coordination = ion_input[ion].coordination
-        for key in ion_data_dict:
-            ion_data_list = ion_data_dict[key]
-            for ion_data in ion_data_list:
-                if ion_data.charge == charge and ion_data.coordination == coordination:
-                    ion_input[ion].set_radius(ion_data.radius)
-
-    
-    
-            
-
-
+    ion_positions, other_positions = {}, {}
+    for label, position in names_and_pos.items():
+        target = ion_positions if element_of(label) in ion_radii else other_positions
+        target[label] = position
+    return ion_positions, other_positions
