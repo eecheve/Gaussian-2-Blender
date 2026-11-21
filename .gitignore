@@ -1,7 +1,73 @@
+# =====================================================================
+# TheorChem2Blender .gitignore
+# Patterns without a leading "/" match at any depth, so "__pycache__/"
+# covers gui/, scripts/, engine/*, theorchem2blender/gui/, docs/, etc.
+# =====================================================================
+
+# ---------------- Python bytecode / caches ----------------
 __pycache__/
-.vs/
-.DS_Store
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------- Virtual environments / local config ----------------
+.venv/
+venv/
+env/
+.env
+
+# ---------------- PyInstaller ----------------
+# Intermediate build files are regenerated on every build.
+build/
+dist/
+# NOTE: TheorChem2Blender.exe (repo root) and TheorChem2Blender.spec are
+# still tracked on purpose, since users download the exe with the repo.
+# Uncomment to stop tracking the exe:
+# /TheorChem2Blender.exe
+
+# ---------------- Sphinx ----------------
+docs/_build/
+docs/_autosummary/
+docs/generated/
+
+# ---------------- Blender ----------------
+# Auto-backups Blender writes next to every saved .blend
+*.blend1
+*.blend2
+
+# ---------------- Runtime output ----------------
+# Keep the output/ folder itself (the GUI writes output.log into it at
+# startup and fails if the folder is missing), but ignore its contents.
+output/*
+!output/.gitkeep
+*.log
+
+# Rewritten by the GUI on every conversion. Uncomment to stop tracking
+# changes to it (the GUI recreates it before each Blender run):
+# scripts/t2b_config.json
+# engine/scripts/t2b_config.json
+
+# mol2rdk runtime cache (t2b-rdkit-expansion branch)
+mol2rdk/cache/
+
+# ---------------- Private / scratch ----------------
 private/
-output/
-scripts/__pycache__/
-gui/__pycache__/
+
+# ---------------- Editors / IDEs ----------------
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.swp
+*~
+
+# ---------------- OS files ----------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
