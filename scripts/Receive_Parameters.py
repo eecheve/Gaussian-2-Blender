@@ -54,7 +54,9 @@ def get_parameters_data(json_path):
         # "closed" (default, textbook cell), "minimal" (atoms listed in the
         # file only) or "clipped" (closed cell with atoms cut at the faces).
         # Missing in configs written by older GUI versions -> "closed".
-        "unit_cell_display": config.get("unit_cell_display", "closed")
+        "unit_cell_display": config.get("unit_cell_display", "closed"),
+        # "white" (default) or "black" unit cell boundary edges.
+        "unit_cell_boundary_color": config.get("unit_cell_boundary_color", "white")
         #"polyhedra_centers": config.get("polyhedra_centers", [])
     }
 

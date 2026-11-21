@@ -26,7 +26,8 @@ class Main_Body(object):
     def __init__(self, i_file_type, i_folder_path, i_file_name, o_folder_path, o_file_name,
                  represent_type, o_file_type, is_ionic, unit_cell, ion_input_list, is_animation,
                  atom_hl_list, bond_hl_list, forced_bonds_list, custom_bond_thresholds, animation_frames,
-                 unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed"):
+                 unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed",
+                 unit_cell_boundary_color="white"):
         """
         Initializes the Main_Body class with input and output parameters.
 
@@ -51,6 +52,8 @@ class Main_Body(object):
                                   that sit on faces/edges/corners added;
                                   "minimal" - only the atoms listed in the file (original behavior);
                                   "clipped" - closed cell with atom spheres cut at the cell faces.
+        :param unit_cell_boundary_color: (str) "white" (default) or "black" - color of the
+                                         unit cell boundary edges.
         """
         self._readers: Dict[str, Callable[[], None]] = {
                     ".com":  self.Read_com_File,
@@ -94,6 +97,7 @@ class Main_Body(object):
             print(f"Unknown unit_cell_display '{unit_cell_display}', using 'closed'")
             unit_cell_display = "closed"
         self.unit_cell_display = unit_cell_display
+        self.unit_cell_boundary_color = unit_cell_boundary_color
         self.lattice_vectors = []     # a, b, c (scaled) - .vasp only
         self._periodic_bonds = None   # cached CellBuilder.find_periodic_bonds result
         
@@ -283,6 +287,8 @@ class Main_Body(object):
         print("4: Creating and assigning materials ...")
         Create_Materials = self.get_module("Create_Materials")
         self.materials_dict = Create_Materials.CreateAndAssignMaterials(self.element_data)
+        # Unit cell boundary edges have their own white/black material (not "Xx").
+        self.materials_dict["CellEdge"] = Create_Materials.AssignCellEdgeMaterial(self.unit_cell_boundary_color)
         
     def Prepare_Ions(self):
         """
@@ -961,7 +967,8 @@ if __name__ == "__main__":
                                    params_data["unit_cell_repeats"],
                                    params_data["miller_indices"],
                                    params_data["polyhedra_centers"],
-                                   params_data["unit_cell_display"])
+                                   params_data["unit_cell_display"],
+                                   params_data["unit_cell_boundary_color"])
     main_body_instance.Obtain_Coords_Connect(main_body_instance.i_file_type)
     main_body_instance.Overwrite_Bonds_if_Needed()
     main_body_instance.Prepare_Atoms_and_Bonds()

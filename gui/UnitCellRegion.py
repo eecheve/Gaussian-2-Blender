@@ -22,6 +22,11 @@ SECTION_HEADER_FONT = ("Helvetica", 9, "bold")
 # room - it's used by both lists below.
 ROW_SPACING = 4
 
+# Colors offered for the unit cell boundary edges (see
+# Create_Materials.AssignCellEdgeMaterial on the Blender side).
+BOUNDARY_COLORS = ["white", "black"]
+DEFAULT_BOUNDARY_COLOR = "white"
+
 # Largest unit cell growth offered along each axis (Main_Body.MAX_GROWTH
 # enforces the same limit on the Blender side).
 MAX_GROWTH = 3
@@ -44,6 +49,9 @@ class UnitCellRegion(object):
         # The two options are mutually exclusive (see the *_toggled methods).
         self.int_minimalSet = tk.IntVar()
         self.int_clippedAtoms = tk.IntVar()
+        # Color of the unit cell boundary edges; only shown/used when
+        # "unit cell boundaries" is checked.
+        self.var_boundaryColor = tk.StringVar(value=DEFAULT_BOUNDARY_COLOR)
 
     def create_widgets(self, parent):
         self.frame = tk.LabelFrame(master=parent,
@@ -61,7 +69,19 @@ class UnitCellRegion(object):
         self.chk_unitCell = tk.Checkbutton(master=self.frame, text="unit cell boundaries",
                                            fg='black', bg="#e0e0e0",
                                            variable=self.int_unitCell, command=self.unit_cell_activator)
-        CreateTooltip(self.chk_unitCell, "Check to replace dashed bonds with solid lines")
+        CreateTooltip(self.chk_unitCell, "Check to draw the unit cell boundaries as thin lines")
+
+        # Boundary color: appears only while "unit cell boundaries" is checked
+        # (see unit_cell_activator).
+        self.frm_boundaryColor = tk.Frame(master=self.frame, bg="#e0e0e0")
+        self.lbl_boundaryColor = tk.Label(master=self.frm_boundaryColor, text="boundary color:",
+                                          bg="#e0e0e0", fg='black')
+        self.cmb_boundaryColor = ttk.Combobox(master=self.frm_boundaryColor,
+                                              textvariable=self.var_boundaryColor,
+                                              values=BOUNDARY_COLORS, width=7, state="readonly")
+        CreateTooltip(self.cmb_boundaryColor, "Color of the unit cell boundary lines")
+        self.lbl_boundaryColor.grid(row=0, column=0, padx=(20, 4))
+        self.cmb_boundaryColor.grid(row=0, column=1)
 
         # ---------------- Group 1b: Cell Display ----------------
         # Default (both unchecked): closed "textbook" cell - atoms shared with
@@ -195,6 +215,9 @@ class UnitCellRegion(object):
         row += 1
         self.chk_unitCell.grid(row=row, column=0, sticky="w", pady=(0, 6))
         row += 1
+        self.frm_boundaryColor.grid(row=row, column=0, sticky="w", pady=(0, 6))
+        self.frm_boundaryColor.grid_remove()  # hidden until "unit cell boundaries" is checked
+        row += 1
 
         # Group 1b: Cell Display
         self.lbl_display_header.grid(row=row, column=0, sticky="w", pady=(4, 0))
@@ -246,6 +269,8 @@ class UnitCellRegion(object):
 
     def clear_variables(self):
         self.int_unitCell.set(0)
+        self.var_boundaryColor.set(DEFAULT_BOUNDARY_COLOR)
+        self.frm_boundaryColor.grid_remove()
         self.int_minimalSet.set(0)
         self.int_clippedAtoms.set(0)
         self.int_allowGrowth.set(0)
@@ -257,7 +282,19 @@ class UnitCellRegion(object):
         self._remove_all_center_rows()
 
     def unit_cell_activator(self):
-        pass
+        """Shows the boundary color dropdown only while boundaries are enabled."""
+        if self.int_unitCell.get():
+            self.frm_boundaryColor.grid()
+        else:
+            self.frm_boundaryColor.grid_remove()
+
+    def get_boundary_color(self):
+        """
+        :return: (str) "white" or "black" - sent to Blender as
+                 t2b_config.json's "unit_cell_boundary_color".
+        """
+        color = self.var_boundaryColor.get()
+        return color if color in BOUNDARY_COLORS else DEFAULT_BOUNDARY_COLOR
 
     def minimal_set_toggled(self):
         """'show only minimal set' and 'show clipped atoms' are mutually exclusive."""

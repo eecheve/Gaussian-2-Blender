@@ -18,7 +18,14 @@ UNIT_CELL_EDGES = [
 
 BBOX_NAME_PATTERN = re.compile(r'^\d+-\d+$')
 
-def InstantiateBoundingBox(bound_box_points, mat_dict, radius=0.03):
+# Unit cell boundary edges: thin lines with their own material ("CellEdge",
+# white or black - see Create_Materials.AssignCellEdgeMaterial). 8 sides is
+# indistinguishable from 32 at this thickness and keeps files small.
+CELL_EDGE_RADIUS = 0.012
+CELL_EDGE_VERTICES = 8
+CELL_EDGE_MATERIAL = "CellEdge"
+
+def InstantiateBoundingBox(bound_box_points, mat_dict, radius=CELL_EDGE_RADIUS):
     """
     Builds a parallelepiped (unit cell) wireframe from 8 corner points.
     """
@@ -28,15 +35,16 @@ def InstantiateBoundingBox(bound_box_points, mat_dict, radius=0.03):
         Primitives.InstantiateBondBetweenTwoPoints(
             origin,
             end,
-            radius
+            radius,
+            vertices=CELL_EDGE_VERTICES
         )
         Primitives.ModifyNamesAndMaterials(
             f"{i}-{j}",
-            "Xx",
+            CELL_EDGE_MATERIAL,
             mat_dict
         )
 
-def InstantiateSupercellGrid(unit_cell_points, repeats, mat_dict, radius=0.03):
+def InstantiateSupercellGrid(unit_cell_points, repeats, mat_dict, radius=CELL_EDGE_RADIUS):
     """
     Draws the wireframe of every unit cell in an nx x ny x nz block (used by
     the closed/clipped unit cell modes, which build the supercell directly
@@ -46,7 +54,7 @@ def InstantiateSupercellGrid(unit_cell_points, repeats, mat_dict, radius=0.03):
 
     :param unit_cell_points: (list) 8 corner points from VaspReader.get_unit_cell_points.
     :param repeats: (tuple) (nx, ny, nz) growth counts.
-    :param mat_dict: (dict) Materials; edges use the 'Xx' material.
+    :param mat_dict: (dict) Materials; edges use the 'CellEdge' material.
     :param radius: (float) Edge cylinder radius.
     :return: (int) Number of edges drawn.
     """
@@ -69,8 +77,9 @@ def InstantiateSupercellGrid(unit_cell_points, repeats, mat_dict, radius=0.03):
                     if key in drawn:
                         continue
                     drawn.add(key)
-                    Primitives.InstantiateBondBetweenTwoPoints(corners[i], corners[j], radius)
-                    Primitives.ModifyNamesAndMaterials(f"{i}-{j}", "Xx", mat_dict)
+                    Primitives.InstantiateBondBetweenTwoPoints(corners[i], corners[j], radius,
+                                                               vertices=CELL_EDGE_VERTICES)
+                    Primitives.ModifyNamesAndMaterials(f"{i}-{j}", CELL_EDGE_MATERIAL, mat_dict)
                     count += 1
     return count
 

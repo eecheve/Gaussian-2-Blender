@@ -53,6 +53,50 @@ def RemoveAllMaterialsAndMeshes():
     for mesh in bpy.data.meshes:
         bpy.data.meshes.remove(mesh)
 
+# Unit cell boundary (edge) colors offered in the Unit Cells tab.
+CELL_EDGE_COLORS = {
+    "white": (1.0, 1.0, 1.0, 1.0),
+    "black": (0.0, 0.0, 0.0, 1.0),
+}
+
+def AssignCellEdgeMaterial(color_name="white"):
+    """
+    Creates the material used for unit cell boundary edges (key "CellEdge"
+    in the materials dictionary). Separate from "Xx" (the dummy-atom /
+    dashed-bond material) so cell edges can look like the thin white or
+    black lines other crystallography programs draw.
+
+    Emission is planned per color so the edges keep their intended color
+    under any lighting, in Blender and in glTF/USD viewers:
+    - white: emits white, so it never shades down to gray on the side away
+      from the light.
+    - black: emission off, fully rough and no specular highlight, so it
+      stays black instead of picking up gray reflections.
+
+    :param color_name: (str) "white" or "black" (anything else -> white).
+    :return: (bpy.types.Material) The material.
+    """
+    if color_name not in CELL_EDGE_COLORS:
+        print(f"Unknown unit cell boundary color '{color_name}', using white")
+        color_name = "white"
+    material_name = f"CellEdge_{color_name}"
+    material = bpy.data.materials.get(material_name)
+    if material is not None:
+        return material
+
+    rgba = CELL_EDGE_COLORS[color_name]
+    material = bpy.data.materials.new(name=material_name)
+    material.diffuse_color = rgba  # viewport / solid-mode color
+    material.use_nodes = True
+    bsdf = material.node_tree.nodes.get("Principled BSDF")
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = rgba
+        bsdf.inputs["Roughness"].default_value = 1.0
+        bsdf.inputs["Specular IOR Level"].default_value = 0.0
+        bsdf.inputs["Emission Color"].default_value = rgba
+        bsdf.inputs["Emission Strength"].default_value = 1.0 if color_name == "white" else 0.0
+    return material
+
 def AssignTransparentMaterial(material_name, material_color):
     assignment = bpy.data.materials.get(material_name)
     if assignment is None:

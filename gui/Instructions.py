@@ -55,7 +55,8 @@ class Instructions:
         "unit_cell": [
             ("Unit Cell \n", "bold"),
             ("This tab only becomes available when your input type (in the Input tab) is set to '.vasp'.\n", "italic"),
-            ("10. If you defined cell boundaries in your input using a bond order of 0.5, check 'unit cell boundaries' to render them as solid unit cell edges.\n", "normal"),
+            ("10. Check 'unit cell boundaries' to draw the edges of the unit cell(s) as thin lines.\n", "normal"),
+            ("    10.0. When checked, a 'boundary color' dropdown appears: choose white (default) or black lines.\n", "italic"),
             ("    10.1. By default the closed (textbook) unit cell is rendered: atoms on corners, edges, and faces are drawn on every boundary they touch, and bonds are only drawn between atoms inside the rendered cell(s).\n", "italic"),
             ("    10.2. Check 'show only minimal set' to render only the atoms listed in the file (each shared atom appears once). This makes a lighter model.\n", "italic"),
             ("    10.3. Check 'show clipped atoms' to cut the atoms at the cell faces, showing only the fraction inside the cell (1/8 at corners, 1/4 on edges, 1/2 on faces).\n", "italic"),

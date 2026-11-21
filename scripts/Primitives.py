@@ -265,19 +265,22 @@ def MoveObjectOnLocalAxis(obj_name, value):
     zVector = distz @ rotationMAT # project the vector to the world using the rotation matrix
     obj.location += zVector
     
-def InstantiateBondBetweenTwoPoints(p1, p2, r=0.06): #p1 and p2 are the origin and end points
+def InstantiateBondBetweenTwoPoints(p1, p2, r=0.06, vertices=32): #p1 and p2 are the origin and end points
     """
     Instantiates a bond between two points.
 
     :param p1: (Mathutils.Vector) Origin point.
     :param p2: (Mathutils.Vector) End point.
     :param r: (float) Radius of the bond.
+    :param vertices: (int) Sides of the cylinder. Thin lines (e.g. unit cell
+                     edges) look the same with far fewer sides and keep the
+                     exported file much smaller.
     :return: None
     """
     v = p2 - p1 #vector between the two points
     d = v.magnitude
     m_p = (p1+p2)/2 #midpoint between p1 and p2
-    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=d, enter_editmode=False, location=m_p)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=r, depth=d, enter_editmode=False, location=m_p)
     try:
         phi = math.atan2(v.y, v.x) #returns a bug if phi is 90 degrees, as tan(90) is not defined
     except ValueError:
