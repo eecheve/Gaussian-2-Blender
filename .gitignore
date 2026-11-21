@@ -3,3 +3,5 @@ __pycache__/
 .DS_Store
 private/
 output/
+scripts/__pycache__/
+gui/__pycache__/

@@ -2,98 +2,56 @@
     "input": {
         "type": ".vasp",
         "paths": "C:/Users/User/G2B/Gaussian-2-Blender/input_examples/vasp_files",
-        "names": "Fe_BCC.vasp"
+        "names": "CaF2_fluorite.vasp"
     },
     "output": {
         "path": "C:\\Users\\User\\G2B\\Gaussian-2-Blender\\output\\",
-        "name": "Fe_BCC",
+        "name": "CaF2_fluorite",
         "type": ".glb"
     },
     "model": {
         "type": "Ball-and-Stick"
     },
     "flags": {
-        "is_ionic": "0",
+        "is_ionic": "1",
         "unit_cell": 1,
         "is_anim": false
     },
-    "ions": [],
+    "ions": [
+        {
+            "element": "Ca",
+            "charge": "2",
+            "coordination": "VIII"
+        },
+        {
+            "element": "F",
+            "charge": "-1",
+            "coordination": "IV"
+        }
+    ],
     "highlight": {
         "atoms": "",
         "bonds": ""
     },
     "forced_bonds": "",
     "animation_frames": [],
-    "unit_cell_repeats": [
-        {
-            "x": 1,
-            "y": 1,
-            "z": 1
-        },
-        {
-            "x": 2,
-            "y": 2,
-            "z": 2
-        },
-        {
-            "x": 3,
-            "y": 3,
-            "z": 3
-        }
-    ],
+    "unit_cell_repeats": [],
     "miller_indices": [
         {
             "h": 1,
             "k": 1,
             "l": 0
-        },
-        {
-            "h": 2,
-            "k": 0,
-            "l": 0
-        },
-        {
-            "h": 2,
-            "k": 1,
-            "l": 1
-        },
-        {
-            "h": 2,
-            "k": 2,
-            "l": 0
-        },
-        {
-            "h": 3,
-            "k": 1,
-            "l": 0
-        },
-        {
-            "h": 2,
-            "k": 2,
-            "l": 2
-        },
-        {
-            "h": 3,
-            "k": 2,
-            "l": 1
-        },
-        {
-            "h": 4,
-            "k": 0,
-            "l": 0
-        },
-        {
-            "h": 4,
-            "k": 1,
-            "l": 1
-        },
-        {
-            "h": 4,
-            "k": 2,
-            "l": 0
         }
     ],
-    "polyhedra_centers": [
-        "Fe"
+    "polyhedra_centers": [],
+    "custom_bond_thresholds": [
+        {
+            "atom_pair": [
+                "Ca",
+                "Ca"
+            ],
+            "bond_order": 0,
+            "threshold": 999.0
+        }
     ]
 }
