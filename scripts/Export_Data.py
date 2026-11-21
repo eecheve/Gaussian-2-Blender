@@ -126,7 +126,7 @@ def ExportAnimationAs(folder_path, file_name, file_type):
             return
 
         result = export_fn()  # returns {'FINISHED'} | {'CANCELLED'}
-        if {'FINISHED'} in (result if isinstance(result, set) else {result}):
+        if 'FINISHED' in (result if isinstance(result, set) else {result}):
             print(f"Animation successfully exported to {file_path}")
         else:
             print(f"Export operator returned {result} for {file_path}")

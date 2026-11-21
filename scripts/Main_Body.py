@@ -20,10 +20,13 @@ class Main_Body(object):
     Main class for managing molecule processing in Blender. Handles reading, refining, 
     and exporting molecular structures while managing parent-child relations and animations.
     """
+    # Largest unit cell growth allowed along any axis (the GUI offers 1-3).
+    MAX_GROWTH = 3
+    UNIT_CELL_DISPLAY_MODES = ("closed", "minimal", "clipped")
     def __init__(self, i_file_type, i_folder_path, i_file_name, o_folder_path, o_file_name,
                  represent_type, o_file_type, is_ionic, unit_cell, ion_input_list, is_animation,
                  atom_hl_list, bond_hl_list, forced_bonds_list, custom_bond_thresholds, animation_frames,
-                 unit_cell_repeats, miller_indices, polyhedra_centers):
+                 unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed"):
         """
         Initializes the Main_Body class with input and output parameters.
 
@@ -43,6 +46,11 @@ class Main_Body(object):
         :param bond_hl_list: List of bonds to highlight.
         :param forced_bonds_list: List of bonds to overwrite.
         :param animation_frames: string list of all the atoms and cartesian coordinates for every frame.
+        :param unit_cell_display: (str) How .vasp unit cells are built:
+                                  "closed" (default) - textbook cell, with the periodic images
+                                  that sit on faces/edges/corners added;
+                                  "minimal" - only the atoms listed in the file (original behavior);
+                                  "clipped" - closed cell with atom spheres cut at the cell faces.
         """
         self._readers: Dict[str, Callable[[], None]] = {
                     ".com":  self.Read_com_File,
@@ -82,6 +90,12 @@ class Main_Body(object):
         self.unit_cell_repeats = unit_cell_repeats
         self.miller_indices = miller_indices
         self.polyhedra_centers = polyhedra_centers
+        if unit_cell_display not in self.UNIT_CELL_DISPLAY_MODES:
+            print(f"Unknown unit_cell_display '{unit_cell_display}', using 'closed'")
+            unit_cell_display = "closed"
+        self.unit_cell_display = unit_cell_display
+        self.lattice_vectors = []     # a, b, c (scaled) - .vasp only
+        self._periodic_bonds = None   # cached CellBuilder.find_periodic_bonds result
         
         self.coords = []
         self.number_of_elements = 0
@@ -185,6 +199,8 @@ class Main_Body(object):
         self.number_of_elements = len(self.coords)
         self.connect_with_symbols = vaspReader.obtain_all_bond_orders(self.coords)
         self.unit_cell_points = vaspReader.get_unit_cell_points(file_path)
+        origin = self.unit_cell_points[0]
+        self.lattice_vectors = [self.unit_cell_points[k] - origin for k in (1, 2, 3)]
     
     def Read_mol2_File(self):
         """
@@ -630,11 +646,18 @@ class Main_Body(object):
         if not self.unit_cell_repeats:
             return [(1, 1, 1, "")]
 
+        def clamp(value):
+            value = int(value)
+            clamped = min(max(value, 1), self.MAX_GROWTH)
+            if clamped != value:
+                print(f"Unit cell growth {value} is outside 1-{self.MAX_GROWTH}; using {clamped}")
+            return clamped
+
         specs = []
         for repeat in self.unit_cell_repeats:
-            nx = int(repeat.get("x", 1))
-            ny = int(repeat.get("y", 1))
-            nz = int(repeat.get("z", 1))
+            nx = clamp(repeat.get("x", 1))
+            ny = clamp(repeat.get("y", 1))
+            nz = clamp(repeat.get("z", 1))
             file_name_suffix = f"_{nx}x{ny}x{nz}"
             specs.append((nx, ny, nz, file_name_suffix))
         return specs
@@ -702,9 +725,13 @@ class Main_Body(object):
 
         :return: None
         """
+        print(f"Unit cell display mode: {self.unit_cell_display}")
         self.base_connect_with_symbols = list(self.connect_with_symbols)
         for nx, ny, nz, file_name_suffix in self.Get_Growth_Specs():
-            self.Build_And_Export_Growth_Cell(nx, ny, nz, file_name_suffix)
+            if self.unit_cell_display == "minimal":
+                self.Build_And_Export_Growth_Cell(nx, ny, nz, file_name_suffix)
+            else:
+                self.Build_And_Export_Closed_Cell(nx, ny, nz, file_name_suffix)
 
     def Run_Animation_Mode(self):
         """
@@ -737,6 +764,132 @@ class Main_Body(object):
         self.Highlight_Bonds()
         self.Delete_Forbidden_Bonds()
         self.Manage_Export("")
+
+    def Get_Periodic_Bonds(self):
+        """
+        Bonds of the infinite periodic structure, expressed on the file's
+        original atoms (see CellBuilder.find_periodic_bonds). Computed once
+        per run and reused for every growth size. Custom bond thresholds from
+        the Customization tab are applied here.
+
+        :return: (tuple) (symbols, wrapped fractional coords, lattice, periodic bonds)
+        """
+        if self._periodic_bonds is None:
+            import numpy as np
+            CellBuilder = self.get_module("CellBuilder")
+            BondOrderCalculator = self.get_module("BondOrderCalculator")
+            calculator = BondOrderCalculator.BondOrderCalculator()
+            if self.custom_bond_thresholds:
+                calculator.set_custom_thresholds(self.custom_bond_thresholds)
+            lattice = np.array(self.lattice_vectors, dtype=float)
+            symbols = [row[0] for row in self.coords]
+            cartesian = [row[1:4] for row in self.coords]
+            fractional = CellBuilder.wrap_fractional(
+                CellBuilder.cartesian_to_fractional(cartesian, lattice))
+            bonds = CellBuilder.find_periodic_bonds(symbols, fractional, lattice, calculator)
+            self._periodic_bonds = (symbols, fractional, lattice, bonds)
+        return self._periodic_bonds
+
+    def Get_Clip_Margin(self):
+        """
+        Largest sphere radius that can be drawn for the elements present,
+        for the current representation. In clipped mode, periodic images
+        whose center lies up to this far outside the cell are added too,
+        because part of their sphere still reaches into the cell.
+
+        :return: (float|None) Margin in Angstrom, or None if no spheres are drawn.
+        """
+        if self.represent_type == "Stick-only":
+            return None
+        Atom_Data = self.get_module("Atom_Data")
+        margin = 0.0
+        for symbol in self.elements_present:
+            data = Atom_Data.Elements.get(symbol)
+            if data is None:
+                continue
+            if self.represent_type == "Van-der-Waals":
+                margin = max(margin, data.get_vanDerWaals())
+            else:
+                margin = max(margin, data.get_radius() / 2)
+                if self.is_ionic == "1":
+                    for ion in Atom_Data.IonicRadii.get(symbol, []):
+                        margin = max(margin, ion.radius / 2)
+        return margin
+
+    def Prepare_Closed_Cell(self, repeats):
+        """
+        Replaces this export's atoms and bonds with the closed (or clipped)
+        cell generated by CellBuilder: the file's atoms plus every periodic
+        image on the cell boundaries, for an nx x ny x nz block. Bonds are
+        only kept between atoms that are present, so nothing points into a
+        neighboring cell that isn't rendered. Forced bonds from the
+        Customization tab are re-applied on top.
+
+        :param repeats: (tuple) (nx, ny, nz) growth counts.
+        :return: None
+        """
+        CellBuilder = self.get_module("CellBuilder")
+        Refine_Elements = self.get_module("Refine_Elements")
+        symbols, fractional, lattice, periodic_bonds = self.Get_Periodic_Bonds()
+
+        margin = self.Get_Clip_Margin() if self.unit_cell_display == "clipped" else None
+        cell = CellBuilder.build_cell(symbols, fractional, lattice, periodic_bonds,
+                                      repeats=repeats, clipped_margin=margin)
+
+        self.names_and_pos = Refine_Elements.CreateDictionaryWithNamesAndPositions(
+            cell["coords"], len(cell["coords"]), labels=cell["labels"])
+        connectivity = cell["bonds"]
+        if self.forced_bonds_list and self.forced_bonds_list.strip():
+            Overwriter = self.get_module("BondOverwriter")
+            connectivity = Overwriter.overwrite_connectivity(
+                self.forced_bonds_list, connectivity, cell["coords"])
+        self.connect_with_symbols = connectivity
+        print(f"Closed cell {repeats}: {len(cell['coords'])} atoms "
+              f"({cell['inside'].count(False)} only for clipping), {len(connectivity)} bonds")
+
+    def Build_Unit_Cell_Grid(self, repeats):
+        """Draws every unit cell's wireframe in the block, if boundaries are enabled."""
+        if self.unit_cell != "1" or not self.unit_cell_points:
+            return
+        BoundBoxBuilder = self.get_module("BoundBoxBuilder")
+        BoundBoxBuilder.InstantiateSupercellGrid(self.unit_cell_points, repeats, self.materials_dict)
+
+    def Clip_Atoms(self, repeats):
+        """Cuts atom spheres at the block's faces (clipped mode only)."""
+        if self.unit_cell_display != "clipped":
+            return
+        AtomClipper = self.get_module("AtomClipper")
+        AtomClipper.ClipAtomsToCell(self.lattice_vectors, repeats)
+
+    def Build_And_Export_Closed_Cell(self, nx, ny, nz, file_name_suffix):
+        """
+        Closed/clipped counterpart of Build_And_Export_Growth_Cell. Instead of
+        building one minimal cell and duplicating Blender objects, the whole
+        nx x ny x nz block (boundary images included) is generated up front
+        by CellBuilder, so every atom and bond is instantiated directly with
+        a unique label - no replication, linking or name-suffix bookkeeping.
+
+        :param nx, ny, nz: (int) Growth counts along each lattice direction.
+        :param file_name_suffix: (str) Appended to the output filename.
+        :return: None
+        """
+        SceneCleaner = self.get_module("SceneCleaner")
+        SceneCleaner.clear_scene()
+
+        repeats = (nx, ny, nz)
+        self.Prepare_Closed_Cell(repeats)
+
+        self.Build_Molecule()
+        self.Build_Unit_Cell_Grid(repeats)
+        self.Highlight_Atoms()
+        self.Highlight_Bonds()
+        self.Delete_Forbidden_Bonds()
+        self.Build_Polyhedra()
+        self.Build_Miller_Planes(repeats)
+        self.Clip_Atoms(repeats)
+        self.Parent_Bounding_Box()
+
+        self.Manage_Export(file_name_suffix)
 
     def Build_And_Export_Growth_Cell(self, nx, ny, nz, file_name_suffix):
         """
@@ -807,7 +960,8 @@ if __name__ == "__main__":
                                    params_data["animation_frames"],
                                    params_data["unit_cell_repeats"],
                                    params_data["miller_indices"],
-                                   params_data["polyhedra_centers"])
+                                   params_data["polyhedra_centers"],
+                                   params_data["unit_cell_display"])
     main_body_instance.Obtain_Coords_Connect(main_body_instance.i_file_type)
     main_body_instance.Overwrite_Bonds_if_Needed()
     main_body_instance.Prepare_Atoms_and_Bonds()

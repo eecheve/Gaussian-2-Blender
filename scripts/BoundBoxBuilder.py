@@ -36,6 +36,44 @@ def InstantiateBoundingBox(bound_box_points, mat_dict, radius=0.03):
             mat_dict
         )
 
+def InstantiateSupercellGrid(unit_cell_points, repeats, mat_dict, radius=0.03):
+    """
+    Draws the wireframe of every unit cell in an nx x ny x nz block (used by
+    the closed/clipped unit cell modes, which build the supercell directly
+    instead of duplicating a single cell). Edges shared by neighboring cells
+    are drawn once. Edges use the same '{i}-{j}' naming as
+    InstantiateBoundingBox so ParentBoundingBoxToEmpty still finds them.
+
+    :param unit_cell_points: (list) 8 corner points from VaspReader.get_unit_cell_points.
+    :param repeats: (tuple) (nx, ny, nz) growth counts.
+    :param mat_dict: (dict) Materials; edges use the 'Xx' material.
+    :param radius: (float) Edge cylinder radius.
+    :return: (int) Number of edges drawn.
+    """
+    origin = Vector(unit_cell_points[0])
+    a = Vector(unit_cell_points[1]) - origin
+    b = Vector(unit_cell_points[2]) - origin
+    c = Vector(unit_cell_points[3]) - origin
+    nx, ny, nz = repeats
+
+    drawn = set()
+    count = 0
+    for ix in range(nx):
+        for iy in range(ny):
+            for iz in range(nz):
+                shift = origin + a * ix + b * iy + c * iz
+                corners = [shift + (Vector(p) - origin) for p in unit_cell_points]
+                for i, j in UNIT_CELL_EDGES:
+                    key = frozenset((tuple(round(v, 4) for v in corners[i]),
+                                     tuple(round(v, 4) for v in corners[j])))
+                    if key in drawn:
+                        continue
+                    drawn.add(key)
+                    Primitives.InstantiateBondBetweenTwoPoints(corners[i], corners[j], radius)
+                    Primitives.ModifyNamesAndMaterials(f"{i}-{j}", "Xx", mat_dict)
+                    count += 1
+    return count
+
 def ParentBoundingBoxToEmpty():
     """
     Collects all bounding box edge objects (named '{i}-{j}' with optional

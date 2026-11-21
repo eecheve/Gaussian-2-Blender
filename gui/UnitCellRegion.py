@@ -22,6 +22,10 @@ SECTION_HEADER_FONT = ("Helvetica", 9, "bold")
 # room - it's used by both lists below.
 ROW_SPACING = 4
 
+# Largest unit cell growth offered along each axis (Main_Body.MAX_GROWTH
+# enforces the same limit on the Blender side).
+MAX_GROWTH = 3
+
 
 class UnitCellRegion(object):
     """Section of the app that customizes information about crystals and their unit cells"""
@@ -36,6 +40,10 @@ class UnitCellRegion(object):
         self.int_allowMiller = tk.IntVar()
         self.int_polyhedra = tk.IntVar()
         self.polyhedra_center_rows = []
+        # Cell display: both unchecked = closed (textbook) cell, the default.
+        # The two options are mutually exclusive (see the *_toggled methods).
+        self.int_minimalSet = tk.IntVar()
+        self.int_clippedAtoms = tk.IntVar()
 
     def create_widgets(self, parent):
         self.frame = tk.LabelFrame(master=parent,
@@ -54,6 +62,33 @@ class UnitCellRegion(object):
                                            fg='black', bg="#e0e0e0",
                                            variable=self.int_unitCell, command=self.unit_cell_activator)
         CreateTooltip(self.chk_unitCell, "Check to replace dashed bonds with solid lines")
+
+        # ---------------- Group 1b: Cell Display ----------------
+        # Default (both unchecked): closed "textbook" cell - atoms shared with
+        # neighboring cells (corners, edges, faces) are drawn on every
+        # boundary they touch, and bonds are only drawn between atoms that
+        # are present.
+        self.lbl_display_header = tk.Label(master=self.frame, text="Cell Display",
+                                           bg="#e0e0e0", fg='black', font=SECTION_HEADER_FONT)
+        CreateTooltip(self.lbl_display_header,
+                      "By default the closed (textbook) unit cell is rendered: atoms on corners, "
+                      "edges and faces appear on every boundary they touch")
+
+        self.chk_minimalSet = tk.Checkbutton(master=self.frame, text="show only minimal set",
+                                             fg='black', bg="#e0e0e0",
+                                             variable=self.int_minimalSet,
+                                             command=self.minimal_set_toggled)
+        CreateTooltip(self.chk_minimalSet,
+                      "Render only the atoms listed in the file (each shared atom appears once). "
+                      "Lighter model; shared atoms can be regenerated later")
+
+        self.chk_clippedAtoms = tk.Checkbutton(master=self.frame, text="show clipped atoms",
+                                               fg='black', bg="#e0e0e0",
+                                               variable=self.int_clippedAtoms,
+                                               command=self.clipped_atoms_toggled)
+        CreateTooltip(self.chk_clippedAtoms,
+                      "Cut atoms at the cell faces so only the fraction inside the cell is shown "
+                      "(1/8 at corners, 1/4 on edges, 1/2 on faces)")
 
         self.sep_boundaries_growth = ttk.Separator(master=self.frame, orient="horizontal")
 
@@ -83,7 +118,7 @@ class UnitCellRegion(object):
             row_factory=lambda rows_container: LabeledComboRow(
                 parent=rows_container,
                 input_label_list=["x:", "y:", "z:"],
-                option_ranges=[(1, 5), (1, 5), (1, 5)]
+                option_ranges=[(1, MAX_GROWTH), (1, MAX_GROWTH), (1, MAX_GROWTH)]
             ),
             group_label="Choose unit cell growth",
             group_tooltip="specify the number of repeating units per local axis",
@@ -161,6 +196,14 @@ class UnitCellRegion(object):
         self.chk_unitCell.grid(row=row, column=0, sticky="w", pady=(0, 6))
         row += 1
 
+        # Group 1b: Cell Display
+        self.lbl_display_header.grid(row=row, column=0, sticky="w", pady=(4, 0))
+        row += 1
+        self.chk_minimalSet.grid(row=row, column=0, sticky="w")
+        row += 1
+        self.chk_clippedAtoms.grid(row=row, column=0, sticky="w", pady=(0, 6))
+        row += 1
+
         self.sep_boundaries_growth.grid(row=row, column=0, columnspan=3, sticky="ew", pady=6)
         row += 1
 
@@ -203,6 +246,8 @@ class UnitCellRegion(object):
 
     def clear_variables(self):
         self.int_unitCell.set(0)
+        self.int_minimalSet.set(0)
+        self.int_clippedAtoms.set(0)
         self.int_allowGrowth.set(0)
         self.growth_group.remove_all()
         self.growth_group.set_enabled(False)
@@ -213,6 +258,34 @@ class UnitCellRegion(object):
 
     def unit_cell_activator(self):
         pass
+
+    def minimal_set_toggled(self):
+        """'show only minimal set' and 'show clipped atoms' are mutually exclusive."""
+        if self.int_minimalSet.get():
+            self.int_clippedAtoms.set(0)
+            print("Unit cells: rendering only the minimal set of atoms listed in the file")
+        else:
+            print("Unit cells: rendering the closed (textbook) unit cell")
+
+    def clipped_atoms_toggled(self):
+        """'show clipped atoms' and 'show only minimal set' are mutually exclusive."""
+        if self.int_clippedAtoms.get():
+            self.int_minimalSet.set(0)
+            print("Unit cells: atoms will be clipped at the cell faces")
+        else:
+            print("Unit cells: rendering the closed (textbook) unit cell")
+
+    def get_cell_display_mode(self):
+        """
+        :return: (str) "minimal", "clipped", or "closed" (the default, when
+                 neither checkbox is checked). Sent to Blender as
+                 t2b_config.json's "unit_cell_display".
+        """
+        if self.int_minimalSet.get():
+            return "minimal"
+        if self.int_clippedAtoms.get():
+            return "clipped"
+        return "closed"
 
     def growth_activator(self):
         """Enable or disable the unit cell growth controls based on the checkbox state."""

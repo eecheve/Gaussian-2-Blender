@@ -236,7 +236,7 @@ Bromine = Atom_Data(1.17, 1.85, (0.76, 0.00, 0.14, 1), ionicData=IonicRadii["Br"
 Cadmium = Atom_Data(1.40, 2.18, ionicData=IonicRadii["Cd"])
 Calcium = Atom_Data(1.74, 2.31, (0.94, 0.00, 0.36, 1), ionicData=IonicRadii["Ca"])
 Californium = Atom_Data(1.68, 2.45, ionicData=IonicRadii["Cf"])
-Carbon = Atom_Data(0.75, 1.70, (0.10, 0.10, 0.10, 1), ionicData=IonicRadii["Ac"])
+Carbon = Atom_Data(0.75, 1.70, (0.10, 0.10, 0.10, 1), ionicData=IonicRadii["C"])
 Cerium = Atom_Data(1.84, 2.42, ionicData=IonicRadii["Ce"])
 Cesium = Atom_Data(2.38, 3.43, ionicData=IonicRadii["Cs"])
 Chlorine = Atom_Data(1.00, 1.75, (0.00, 0.94, 0.26, 1), ionicData=IonicRadii["Cl"])

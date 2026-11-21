@@ -17,7 +17,7 @@ def GetElementsPresentInMolecule(list):
             l.append(entry[0])
     return l
 
-def CreateDictionaryWithNamesAndPositions(list, number_of_elements):
+def CreateDictionaryWithNamesAndPositions(list, number_of_elements, labels=None):
     """
     Creates a dictionary with element names and their positions.
 
@@ -25,6 +25,13 @@ def CreateDictionaryWithNamesAndPositions(list, number_of_elements):
     :param number_of_elements: (int) Number of elements.
     :return: (dict) Dictionary with keys as Symbol+number (e.g., C01) and values as Vector3(xyz).
     """
+    if labels is not None:
+        # Labels supplied by the caller (e.g. CellBuilder for closed unit
+        # cells, whose periodic images continue the numbering past the
+        # input file's atoms). Used as-is so names match the bond list.
+        return {label: mathutils.Vector((x, y, z))
+                for label, (name, x, y, z) in zip(labels, list)}
+
     if number_of_elements > 999:
         print("@Refine_Elements: Too many atoms, cannot process")
         return {}

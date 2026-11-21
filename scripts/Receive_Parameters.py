@@ -50,7 +50,11 @@ def get_parameters_data(json_path):
         "custom_bond_thresholds": config.get("custom_bond_thresholds", []),
         "unit_cell_repeats": config["unit_cell_repeats"],
         "miller_indices": config["miller_indices"],
-        "polyhedra_centers": config["polyhedra_centers"]
+        "polyhedra_centers": config["polyhedra_centers"],
+        # "closed" (default, textbook cell), "minimal" (atoms listed in the
+        # file only) or "clipped" (closed cell with atoms cut at the faces).
+        # Missing in configs written by older GUI versions -> "closed".
+        "unit_cell_display": config.get("unit_cell_display", "closed")
         #"polyhedra_centers": config.get("polyhedra_centers", [])
     }
 
