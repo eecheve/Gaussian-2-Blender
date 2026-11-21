@@ -27,7 +27,7 @@ class Main_Body(object):
                  represent_type, o_file_type, is_ionic, unit_cell, ion_input_list, is_animation,
                  atom_hl_list, bond_hl_list, forced_bonds_list, custom_bond_thresholds, animation_frames,
                  unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed",
-                 unit_cell_boundary_color="white"):
+                 unit_cell_boundary_color="white", hide_metal_metal_bonds=True):
         """
         Initializes the Main_Body class with input and output parameters.
 
@@ -54,6 +54,11 @@ class Main_Body(object):
                                   "clipped" - closed cell with atom spheres cut at the cell faces.
         :param unit_cell_boundary_color: (str) "white" (default) or "black" - color of the
                                          unit cell boundary edges.
+        :param hide_metal_metal_bonds: (bool) Unit cell mode only: don't draw bonds between two
+                                       metal atoms (e.g. Ca-Ca in CaF2, Sr-Ti in SrTiO3), which the
+                                       distance-based bond detection otherwise finds because metal
+                                       covalent radii are large. A custom threshold set for a pair in
+                                       the Customization tab takes precedence.
         """
         self._readers: Dict[str, Callable[[], None]] = {
                     ".com":  self.Read_com_File,
@@ -98,6 +103,7 @@ class Main_Body(object):
             unit_cell_display = "closed"
         self.unit_cell_display = unit_cell_display
         self.unit_cell_boundary_color = unit_cell_boundary_color
+        self.hide_metal_metal_bonds = hide_metal_metal_bonds
         self.lattice_vectors = []     # a, b, c (scaled) - .vasp only
         self._periodic_bonds = None   # cached CellBuilder.find_periodic_bonds result
         
@@ -736,6 +742,8 @@ class Main_Body(object):
         :return: None
         """
         print(f"Unit cell display mode: {self.unit_cell_display}")
+        self.Add_Metal_Metal_Rules()
+        self.connect_with_symbols = self.Filter_Forbidden_Connectivity(self.connect_with_symbols)
         self.base_connect_with_symbols = list(self.connect_with_symbols)
         for nx, ny, nz, file_name_suffix in self.Get_Growth_Specs():
             if self.unit_cell_display == "minimal":
@@ -774,6 +782,72 @@ class Main_Body(object):
         self.Highlight_Bonds()
         self.Delete_Forbidden_Bonds()
         self.Manage_Export("")
+
+    def Add_Metal_Metal_Rules(self):
+        """
+        "Hide metal-metal bonds" (Unit Cells tab): adds a bond-order-0
+        ("forbidden") rule for every pair of metal elements present -
+        including a metal with itself - to custom_bond_thresholds, so the
+        existing forbidden-bond machinery removes them in every unit cell
+        mode. Pairs the user already set a custom threshold for (any bond
+        order), or forced a bond between, are left alone, so an explicit
+        choice always wins.
+
+        Metals are the elements flagged "metal" in external_data/elements.json.
+
+        :return: (list) The element pairs that were added, e.g. [("Ca", "Ca")].
+        """
+        if not self.hide_metal_metal_bonds:
+            return []
+        Atom_Data = self.get_module("Atom_Data")
+        metals = sorted(symbol for symbol in self.elements_present if symbol in Atom_Data.METALS)
+        explicit = {frozenset(rule.get("atom_pair", [])) for rule in (self.custom_bond_thresholds or [])}
+        # Bonds forced in the Customization tab (e.g. "Fe01-Fe02") also count as explicit.
+        if self.forced_bonds_list and self.forced_bonds_list.strip():
+            bo = self.get_module("BondOverwriter")
+            Ions = self.get_module("Ions")
+            for entry in bo.parse_connection_string(self.forced_bonds_list):
+                try:
+                    atom1, _, atom2 = bo.parse_connection_entry(entry)
+                except ValueError:
+                    continue
+                explicit.add(frozenset((Ions.element_of(atom1), Ions.element_of(atom2))))
+        added = []
+        for index, first in enumerate(metals):
+            for second in metals[index:]:
+                pair = frozenset((first, second))
+                if pair in explicit:
+                    print(f"Hide metal-metal bonds: keeping your custom rule for {first}-{second}")
+                    continue
+                self.custom_bond_thresholds.append(
+                    {"atom_pair": [first, second], "bond_order": 0, "threshold": 999.0})
+                added.append((first, second))
+        if added:
+            print("Hide metal-metal bonds: no bonds will be drawn for "
+                  + ", ".join(f"{a}-{b}" for a, b in added))
+        return added
+
+    def Filter_Forbidden_Connectivity(self, connectivity):
+        """
+        Drops bonds between forbidden element pairs (bond order 0 rules) from
+        a connectivity list *before* anything is built, so no objects are
+        created only to be deleted again. Delete_Forbidden_Bonds still runs
+        later to catch bonds added after building (e.g. by UnitCellLinker).
+
+        :param connectivity: (list) [(label_a, label_b, bond_char), ...]
+        :return: (list) Filtered connectivity.
+        """
+        if not self.custom_bond_thresholds:
+            return connectivity
+        bo = self.get_module("BondOverwriter")
+        forbidden = bo.get_forbidden_type_pairs(self.custom_bond_thresholds)
+        if not forbidden:
+            return connectivity
+        filtered = bo.remove_forbidden_bonds_from_connectivity(connectivity, forbidden)
+        removed = len(connectivity) - len(filtered)
+        if removed:
+            print(f"Forbidden pairs: {removed} bond(s) skipped")
+        return filtered
 
     def Get_Periodic_Bonds(self):
         """
@@ -847,7 +921,7 @@ class Main_Body(object):
 
         self.names_and_pos = Refine_Elements.CreateDictionaryWithNamesAndPositions(
             cell["coords"], len(cell["coords"]), labels=cell["labels"])
-        connectivity = cell["bonds"]
+        connectivity = self.Filter_Forbidden_Connectivity(cell["bonds"])
         if self.forced_bonds_list and self.forced_bonds_list.strip():
             Overwriter = self.get_module("BondOverwriter")
             connectivity = Overwriter.overwrite_connectivity(
@@ -971,7 +1045,8 @@ if __name__ == "__main__":
                                    params_data["miller_indices"],
                                    params_data["polyhedra_centers"],
                                    params_data["unit_cell_display"],
-                                   params_data["unit_cell_boundary_color"])
+                                   params_data["unit_cell_boundary_color"],
+                                   params_data["hide_metal_metal_bonds"])
     main_body_instance.Obtain_Coords_Connect(main_body_instance.i_file_type)
     main_body_instance.Overwrite_Bonds_if_Needed()
     main_body_instance.Prepare_Atoms_and_Bonds()

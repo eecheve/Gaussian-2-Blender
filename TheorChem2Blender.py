@@ -484,6 +484,7 @@ class TheorChem2BlenderTabSystem:
         polyhedra_centers = self.unit_cell_region.get_polyhedra_centers()
         unit_cell_display = self.unit_cell_region.get_cell_display_mode() #closed (default), minimal, or clipped
         unit_cell_boundary_color = self.unit_cell_region.get_boundary_color() #white (default) or black
+        hide_metal_metal_bonds = self.unit_cell_region.get_hide_metal_metal_bonds() #True by default
 
         if not self.exceptions_test_passed(i_names, o_path):
             print("Conversion aborted: input validation failed. Check the console for details.")
@@ -513,6 +514,7 @@ class TheorChem2BlenderTabSystem:
             custom_thresholds=custom_thresholds, unit_cell_repeats=unit_cell_repeats,
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
+            hide_metal_metal_bonds=hide_metal_metal_bonds,
         )
 
     def exceptions_test_passed(self, i_names, o_path):
@@ -610,7 +612,8 @@ class TheorChem2BlenderTabSystem:
                                  model_type, o_path, o_type, is_ionic, unit_cell, ion_list,
                                  is_anim, hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                                  unit_cell_repeats, miller_indices, polyhedra_centers,
-                                 unit_cell_display="closed", unit_cell_boundary_color="white"):
+                                 unit_cell_display="closed", unit_cell_boundary_color="white",
+                                 hide_metal_metal_bonds=True):
         """
         Kicks off a queue of Blender conversions, one file at a time.
 
@@ -634,6 +637,7 @@ class TheorChem2BlenderTabSystem:
             custom_thresholds=custom_thresholds, unit_cell_repeats=unit_cell_repeats,
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
+            hide_metal_metal_bonds=hide_metal_metal_bonds,
         )
         self.action_region.btn_convert.config(state=tk.DISABLED)
         self.set_input_widgets_state(tk.DISABLED)
@@ -671,6 +675,7 @@ class TheorChem2BlenderTabSystem:
             args["custom_thresholds"], args["unit_cell_repeats"],
             args["miller_indices"], args["polyhedra_centers"],
             args["unit_cell_display"], args["unit_cell_boundary_color"],
+            args["hide_metal_metal_bonds"],
         )
 
         self._conversion_thread = threading.Thread(
@@ -731,7 +736,8 @@ class TheorChem2BlenderTabSystem:
                     is_ionic, unit_cell, ion_list, is_anim,
                     hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                     unit_cell_repeats, miller_indices, polyhedra_centers,
-                    unit_cell_display="closed", unit_cell_boundary_color="white"):
+                    unit_cell_display="closed", unit_cell_boundary_color="white",
+                    hide_metal_metal_bonds=True):
         """
         Collects GUI input and writes it to a structured JSON file for Blender processing.
 
@@ -780,7 +786,8 @@ class TheorChem2BlenderTabSystem:
             "miller_indices": [],
             "polyhedra_centers": polyhedra_centers if polyhedra_centers else [],
             "unit_cell_display": unit_cell_display,  # closed | minimal | clipped (.vasp only)
-            "unit_cell_boundary_color": unit_cell_boundary_color  # white | black
+            "unit_cell_boundary_color": unit_cell_boundary_color,  # white | black
+            "hide_metal_metal_bonds": hide_metal_metal_bonds  # unit cells: skip metal-metal bonds
         }
 
         # Add custom bond thresholds if there is any

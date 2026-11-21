@@ -60,6 +60,7 @@ class Instructions:
             ("    10.1. By default the closed (textbook) unit cell is rendered: atoms on corners, edges, and faces are drawn on every boundary they touch, and bonds are only drawn between atoms inside the rendered cell(s).\n", "italic"),
             ("    10.2. Check 'show only minimal set' to render only the atoms listed in the file (each shared atom appears once). This makes a lighter model.\n", "italic"),
             ("    10.3. Check 'show clipped atoms' to cut the atoms at the cell faces, showing only the fraction inside the cell (1/8 at corners, 1/4 on edges, 1/2 on faces).\n", "italic"),
+            ("    10.4. 'hide metal-metal bonds' (on by default) skips bonds between two metal atoms, which the distance-based bond detection often finds in crystals (e.g. Ca-Ca in fluorite). Pure metals will show no bonds. A custom threshold or forced bond for a pair (Customization tab) takes precedence.\n", "italic"),
             ("11. Check 'allow unit cell growth' to render one or more duplicated copies of the unit cell.\n", "normal"),
             ("    11.1. Click 'add cell growth', then choose how many times to repeat the cell along x, y, and z (1-3 each).\n", "italic"),
             ("    11.2. You can add more than one growth row to render several different supercell sizes in the same batch.\n", "italic"),

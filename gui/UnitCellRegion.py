@@ -43,6 +43,9 @@ class UnitCellRegion(object):
         # Color of the unit cell boundary edges; only shown/used when
         # "unit cell boundaries" is checked.
         self.var_boundaryColor = tk.StringVar(value=DEFAULT_BOUNDARY_COLOR)
+        # On by default: metal atoms are usually close enough in crystals for the
+        # distance-based bond detection to draw bonds that shouldn't be there.
+        self.int_hideMetalBonds = tk.IntVar(value=1)
 
     def create_widgets(self, parent):
         self.frame = tk.LabelFrame(master=parent,
@@ -100,6 +103,15 @@ class UnitCellRegion(object):
         CreateTooltip(self.chk_clippedAtoms,
                       "Cut atoms at the cell faces so only the fraction inside the cell is shown "
                       "(1/8 at corners, 1/4 on edges, 1/2 on faces)")
+
+        self.chk_hideMetalBonds = tk.Checkbutton(master=self.frame, text="hide metal-metal bonds",
+                                                 fg='black', bg="#e0e0e0",
+                                                 variable=self.int_hideMetalBonds,
+                                                 command=self.hide_metal_bonds_toggled)
+        CreateTooltip(self.chk_hideMetalBonds,
+                      "Don't draw bonds between two metal atoms (e.g. Ca-Ca in fluorite, Sr-Ti in "
+                      "perovskite). Pure metals will show no bonds. A custom threshold or forced bond "
+                      "set in the Customization tab for a pair takes precedence")
 
         self.sep_boundaries_growth = ttk.Separator(master=self.frame, orient="horizontal")
 
@@ -215,7 +227,9 @@ class UnitCellRegion(object):
         row += 1
         self.chk_minimalSet.grid(row=row, column=0, sticky="w")
         row += 1
-        self.chk_clippedAtoms.grid(row=row, column=0, sticky="w", pady=(0, 6))
+        self.chk_clippedAtoms.grid(row=row, column=0, sticky="w")
+        row += 1
+        self.chk_hideMetalBonds.grid(row=row, column=0, sticky="w", pady=(0, 6))
         row += 1
 
         self.sep_boundaries_growth.grid(row=row, column=0, columnspan=3, sticky="ew", pady=6)
@@ -264,6 +278,7 @@ class UnitCellRegion(object):
         self.frm_boundaryColor.grid_remove()
         self.int_minimalSet.set(0)
         self.int_clippedAtoms.set(0)
+        self.int_hideMetalBonds.set(1)
         self.int_allowGrowth.set(0)
         self.growth_group.remove_all()
         self.growth_group.set_enabled(False)
@@ -302,6 +317,18 @@ class UnitCellRegion(object):
             print("Unit cells: atoms will be clipped at the cell faces")
         else:
             print("Unit cells: rendering the closed (textbook) unit cell")
+
+    def hide_metal_bonds_toggled(self):
+        if self.int_hideMetalBonds.get():
+            print("Unit cells: bonds between two metal atoms will not be drawn")
+        else:
+            print("Unit cells: bonds between metal atoms will be drawn when atoms are close enough")
+
+    def get_hide_metal_metal_bonds(self):
+        """
+        :return: (bool) Sent to Blender as t2b_config.json's "hide_metal_metal_bonds".
+        """
+        return bool(self.int_hideMetalBonds.get())
 
     def get_cell_display_mode(self):
         """

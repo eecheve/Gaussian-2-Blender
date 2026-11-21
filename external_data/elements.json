@@ -1,7 +1,8 @@
 {
   "_about": [
     "Element symbols, names, atomic numbers and periodic-table positions, used by the GUI's periodic table picker.",
-    "group is null for the lanthanide/actinide rows; series_column (0-14) places them in their row."
+    "group is null for the lanthanide/actinide rows; series_column (0-14) places them in their row.",
+    "metal: true for elements treated as metals by the Unit Cells tab's 'hide metal-metal bonds' option (metalloids B, Si, Ge, As, Sb, Te and At, Ts, Og are not metals)."
   ],
   "elements": [
     {
@@ -11,7 +12,8 @@
       "period": 1,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "He",
@@ -20,7 +22,8 @@
       "period": 1,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Li",
@@ -29,7 +32,8 @@
       "period": 2,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Be",
@@ -38,7 +42,8 @@
       "period": 2,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "B",
@@ -47,7 +52,8 @@
       "period": 2,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "C",
@@ -56,7 +62,8 @@
       "period": 2,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "N",
@@ -65,7 +72,8 @@
       "period": 2,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "O",
@@ -74,7 +82,8 @@
       "period": 2,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "F",
@@ -83,7 +92,8 @@
       "period": 2,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Ne",
@@ -92,7 +102,8 @@
       "period": 2,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Na",
@@ -101,7 +112,8 @@
       "period": 3,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Mg",
@@ -110,7 +122,8 @@
       "period": 3,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Al",
@@ -119,7 +132,8 @@
       "period": 3,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Si",
@@ -128,7 +142,8 @@
       "period": 3,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "P",
@@ -137,7 +152,8 @@
       "period": 3,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "S",
@@ -146,7 +162,8 @@
       "period": 3,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Cl",
@@ -155,7 +172,8 @@
       "period": 3,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Ar",
@@ -164,7 +182,8 @@
       "period": 3,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "K",
@@ -173,7 +192,8 @@
       "period": 4,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ca",
@@ -182,7 +202,8 @@
       "period": 4,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Sc",
@@ -191,7 +212,8 @@
       "period": 4,
       "group": 3,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ti",
@@ -200,7 +222,8 @@
       "period": 4,
       "group": 4,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "V",
@@ -209,7 +232,8 @@
       "period": 4,
       "group": 5,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Cr",
@@ -218,7 +242,8 @@
       "period": 4,
       "group": 6,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Mn",
@@ -227,7 +252,8 @@
       "period": 4,
       "group": 7,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Fe",
@@ -236,7 +262,8 @@
       "period": 4,
       "group": 8,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Co",
@@ -245,7 +272,8 @@
       "period": 4,
       "group": 9,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ni",
@@ -254,7 +282,8 @@
       "period": 4,
       "group": 10,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Cu",
@@ -263,7 +292,8 @@
       "period": 4,
       "group": 11,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Zn",
@@ -272,7 +302,8 @@
       "period": 4,
       "group": 12,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ga",
@@ -281,7 +312,8 @@
       "period": 4,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ge",
@@ -290,7 +322,8 @@
       "period": 4,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "As",
@@ -299,7 +332,8 @@
       "period": 4,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Se",
@@ -308,7 +342,8 @@
       "period": 4,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Br",
@@ -317,7 +352,8 @@
       "period": 4,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Kr",
@@ -326,7 +362,8 @@
       "period": 4,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Rb",
@@ -335,7 +372,8 @@
       "period": 5,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Sr",
@@ -344,7 +382,8 @@
       "period": 5,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Y",
@@ -353,7 +392,8 @@
       "period": 5,
       "group": 3,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Zr",
@@ -362,7 +402,8 @@
       "period": 5,
       "group": 4,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Nb",
@@ -371,7 +412,8 @@
       "period": 5,
       "group": 5,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Mo",
@@ -380,7 +422,8 @@
       "period": 5,
       "group": 6,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Tc",
@@ -389,7 +432,8 @@
       "period": 5,
       "group": 7,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ru",
@@ -398,7 +442,8 @@
       "period": 5,
       "group": 8,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Rh",
@@ -407,7 +452,8 @@
       "period": 5,
       "group": 9,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Pd",
@@ -416,7 +462,8 @@
       "period": 5,
       "group": 10,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ag",
@@ -425,7 +472,8 @@
       "period": 5,
       "group": 11,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Cd",
@@ -434,7 +482,8 @@
       "period": 5,
       "group": 12,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "In",
@@ -443,7 +492,8 @@
       "period": 5,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Sn",
@@ -452,7 +502,8 @@
       "period": 5,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Sb",
@@ -461,7 +512,8 @@
       "period": 5,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Te",
@@ -470,7 +522,8 @@
       "period": 5,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "I",
@@ -479,7 +532,8 @@
       "period": 5,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Xe",
@@ -488,7 +542,8 @@
       "period": 5,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Cs",
@@ -497,7 +552,8 @@
       "period": 6,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ba",
@@ -506,7 +562,8 @@
       "period": 6,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "La",
@@ -515,7 +572,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 0
+      "series_column": 0,
+      "metal": true
     },
     {
       "symbol": "Ce",
@@ -524,7 +582,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 1
+      "series_column": 1,
+      "metal": true
     },
     {
       "symbol": "Pr",
@@ -533,7 +592,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 2
+      "series_column": 2,
+      "metal": true
     },
     {
       "symbol": "Nd",
@@ -542,7 +602,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 3
+      "series_column": 3,
+      "metal": true
     },
     {
       "symbol": "Pm",
@@ -551,7 +612,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 4
+      "series_column": 4,
+      "metal": true
     },
     {
       "symbol": "Sm",
@@ -560,7 +622,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 5
+      "series_column": 5,
+      "metal": true
     },
     {
       "symbol": "Eu",
@@ -569,7 +632,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 6
+      "series_column": 6,
+      "metal": true
     },
     {
       "symbol": "Gd",
@@ -578,7 +642,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 7
+      "series_column": 7,
+      "metal": true
     },
     {
       "symbol": "Tb",
@@ -587,7 +652,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 8
+      "series_column": 8,
+      "metal": true
     },
     {
       "symbol": "Dy",
@@ -596,7 +662,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 9
+      "series_column": 9,
+      "metal": true
     },
     {
       "symbol": "Ho",
@@ -605,7 +672,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 10
+      "series_column": 10,
+      "metal": true
     },
     {
       "symbol": "Er",
@@ -614,7 +682,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 11
+      "series_column": 11,
+      "metal": true
     },
     {
       "symbol": "Tm",
@@ -623,7 +692,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 12
+      "series_column": 12,
+      "metal": true
     },
     {
       "symbol": "Yb",
@@ -632,7 +702,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 13
+      "series_column": 13,
+      "metal": true
     },
     {
       "symbol": "Lu",
@@ -641,7 +712,8 @@
       "period": 6,
       "group": null,
       "series": "lanthanide",
-      "series_column": 14
+      "series_column": 14,
+      "metal": true
     },
     {
       "symbol": "Hf",
@@ -650,7 +722,8 @@
       "period": 6,
       "group": 4,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ta",
@@ -659,7 +732,8 @@
       "period": 6,
       "group": 5,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "W",
@@ -668,7 +742,8 @@
       "period": 6,
       "group": 6,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Re",
@@ -677,7 +752,8 @@
       "period": 6,
       "group": 7,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Os",
@@ -686,7 +762,8 @@
       "period": 6,
       "group": 8,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ir",
@@ -695,7 +772,8 @@
       "period": 6,
       "group": 9,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Pt",
@@ -704,7 +782,8 @@
       "period": 6,
       "group": 10,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Au",
@@ -713,7 +792,8 @@
       "period": 6,
       "group": 11,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Hg",
@@ -722,7 +802,8 @@
       "period": 6,
       "group": 12,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Tl",
@@ -731,7 +812,8 @@
       "period": 6,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Pb",
@@ -740,7 +822,8 @@
       "period": 6,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Bi",
@@ -749,7 +832,8 @@
       "period": 6,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Po",
@@ -758,7 +842,8 @@
       "period": 6,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "At",
@@ -767,7 +852,8 @@
       "period": 6,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Rn",
@@ -776,7 +862,8 @@
       "period": 6,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Fr",
@@ -785,7 +872,8 @@
       "period": 7,
       "group": 1,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ra",
@@ -794,7 +882,8 @@
       "period": 7,
       "group": 2,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ac",
@@ -803,7 +892,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 0
+      "series_column": 0,
+      "metal": true
     },
     {
       "symbol": "Th",
@@ -812,7 +902,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 1
+      "series_column": 1,
+      "metal": true
     },
     {
       "symbol": "Pa",
@@ -821,7 +912,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 2
+      "series_column": 2,
+      "metal": true
     },
     {
       "symbol": "U",
@@ -830,7 +922,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 3
+      "series_column": 3,
+      "metal": true
     },
     {
       "symbol": "Np",
@@ -839,7 +932,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 4
+      "series_column": 4,
+      "metal": true
     },
     {
       "symbol": "Pu",
@@ -848,7 +942,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 5
+      "series_column": 5,
+      "metal": true
     },
     {
       "symbol": "Am",
@@ -857,7 +952,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 6
+      "series_column": 6,
+      "metal": true
     },
     {
       "symbol": "Cm",
@@ -866,7 +962,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 7
+      "series_column": 7,
+      "metal": true
     },
     {
       "symbol": "Bk",
@@ -875,7 +972,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 8
+      "series_column": 8,
+      "metal": true
     },
     {
       "symbol": "Cf",
@@ -884,7 +982,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 9
+      "series_column": 9,
+      "metal": true
     },
     {
       "symbol": "Es",
@@ -893,7 +992,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 10
+      "series_column": 10,
+      "metal": true
     },
     {
       "symbol": "Fm",
@@ -902,7 +1002,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 11
+      "series_column": 11,
+      "metal": true
     },
     {
       "symbol": "Md",
@@ -911,7 +1012,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 12
+      "series_column": 12,
+      "metal": true
     },
     {
       "symbol": "No",
@@ -920,7 +1022,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 13
+      "series_column": 13,
+      "metal": true
     },
     {
       "symbol": "Lr",
@@ -929,7 +1032,8 @@
       "period": 7,
       "group": null,
       "series": "actinide",
-      "series_column": 14
+      "series_column": 14,
+      "metal": true
     },
     {
       "symbol": "Rf",
@@ -938,7 +1042,8 @@
       "period": 7,
       "group": 4,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Db",
@@ -947,7 +1052,8 @@
       "period": 7,
       "group": 5,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Sg",
@@ -956,7 +1062,8 @@
       "period": 7,
       "group": 6,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Bh",
@@ -965,7 +1072,8 @@
       "period": 7,
       "group": 7,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Hs",
@@ -974,7 +1082,8 @@
       "period": 7,
       "group": 8,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Mt",
@@ -983,7 +1092,8 @@
       "period": 7,
       "group": 9,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ds",
@@ -992,7 +1102,8 @@
       "period": 7,
       "group": 10,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Rg",
@@ -1001,7 +1112,8 @@
       "period": 7,
       "group": 11,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Cn",
@@ -1010,7 +1122,8 @@
       "period": 7,
       "group": 12,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Nh",
@@ -1019,7 +1132,8 @@
       "period": 7,
       "group": 13,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Fl",
@@ -1028,7 +1142,8 @@
       "period": 7,
       "group": 14,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Mc",
@@ -1037,7 +1152,8 @@
       "period": 7,
       "group": 15,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Lv",
@@ -1046,7 +1162,8 @@
       "period": 7,
       "group": 16,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": true
     },
     {
       "symbol": "Ts",
@@ -1055,7 +1172,8 @@
       "period": 7,
       "group": 17,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     },
     {
       "symbol": "Og",
@@ -1064,7 +1182,8 @@
       "period": 7,
       "group": 18,
       "series": null,
-      "series_column": null
+      "series_column": null,
+      "metal": false
     }
   ]
 }

@@ -93,6 +93,24 @@ def load_ionic_radii(json_path=None):
 
 IonicRadii = load_ionic_radii()
 
+def load_metal_symbols(json_path=None):
+    """
+    Element symbols flagged as metals in external_data/elements.json (the
+    element table shared with the GUI). Used by the Unit Cells tab's
+    "hide metal-metal bonds" option.
+
+    :param json_path: (str) Optional path override.
+    :return: (set[str]) Metal element symbols.
+    """
+    if json_path is None:
+        json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 "..", "external_data", "elements.json")
+    with open(json_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return {row["symbol"] for row in data["elements"] if row.get("metal")}
+
+METALS = load_metal_symbols()
+
 # Atom data: radii measured in Angstroms, taken from the reference below:
 # "Atomic Radii of the Elements," in CRC Handbook of Chemistry and Physics, 101st Edition
 # (Internet Version 2020), John R. Rumble, ed., CRC Press/Taylor & Francis, Boca Raton, FL
