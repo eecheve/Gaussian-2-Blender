@@ -2,11 +2,11 @@
     "input": {
         "type": ".com",
         "paths": "C:/Users/User/G2B/Gaussian-2-Blender/input_examples/com_files/organic",
-        "names": "E-2-chlorovinyloxytrimethylsilane.com"
+        "names": "E-2-fluorovinyloxytrimethylsilane.com"
     },
     "output": {
         "path": "C:\\Users\\User\\G2B\\Gaussian-2-Blender\\output\\",
-        "name": "E-2-chlorovinyloxytrimethylsilane",
+        "name": "E-2-fluorovinyloxytrimethylsilane",
         "type": ".png"
     },
     "model": {
@@ -29,5 +29,15 @@
     "polyhedra_centers": [],
     "unit_cell_display": "closed",
     "unit_cell_boundary_color": "white",
-    "hide_metal_metal_bonds": true
+    "hide_metal_metal_bonds": true,
+    "image": {
+        "render_as_image": true,
+        "size": 1024,
+        "shape": "square",
+        "view": "best",
+        "projection": "orthographic",
+        "background": "transparent",
+        "lights": [],
+        "light_1_casts_shadows": false
+    }
 }

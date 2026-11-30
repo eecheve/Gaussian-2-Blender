@@ -71,3 +71,6 @@ private/
 ._*
 Thumbs.db
 desktop.ini
+
+# ----- config -------
+scripts/t2b_config.json
