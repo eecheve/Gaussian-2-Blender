@@ -41,6 +41,7 @@ def highlight_atom(atom_name, outline_size=1.5, transparency_value=0.5, outline_
     :param outline_size: (float) The size multiplier for the outline sphere relative to the atom object (default is 1.5).
     :param transparency_value: (float) The transparency value for the outline material (default is 0.5).
     :param outline_color: (str) The color of the outline in hex format (default is "#15eae3").
+    :return: the highlight sphere object (None if the atom wasn't found).
     """
     # Try to get the object with the name atom_name
     obj = bpy.data.objects.get(atom_name)
@@ -63,6 +64,7 @@ def highlight_atom(atom_name, outline_size=1.5, transparency_value=0.5, outline_
     
     # Assign the material to the instantiated object
     highlight_sphere.data.materials.append(mat)
+    return highlight_sphere
     
 def create_highlight_material(object_name, transparency_value=0.5, outline_color="#15eae3"):
     """

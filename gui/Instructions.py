@@ -72,35 +72,50 @@ class Instructions:
             ("    13.2. Any atom of that element with three or more bonded neighbors will get a convex-hull polyhedron built around it.\n", "italic"),
             ("14. Click 'Clear' to reset unit cell boundaries, growth, Miller planes, and polyhedra back to empty.\n", "normal")
         ],
+        "symmetry": [
+            ("Symmetry \n", "bold"),
+            ("This tab is available for single molecules ('.com', '.xyz', '.mol2'), not for trajectories ('is animation') or crystals ('.vasp').\n", "italic"),
+            ("15. Symmetry support: click 'install symmetry support' once. A window shows what will be installed (pymatgen, free, MIT licence, for Blender's Python), from where, into which folder and how big it is; nothing is installed unless you click 'Install'. It needs internet and takes a few minutes; progress shows in the console.\n", "normal"),
+            ("    15.1. Every downloaded file is checked against its known checksum. If a file doesn't match, nothing is installed and a window explains how to report it.\n", "italic"),
+            ("    15.2. 'remove symmetry support' deletes the installed folder again.\n", "italic"),
+            ("16. Check 'show symmetry operations' to detect the molecule's point group and make one animation per class of symmetry operations.\n", "normal"),
+            ("    16.1. Every file goes into a folder named after the input file, with a summary '<name>_symmetry.json' (point group, axes, planes, which atom goes where).\n", "italic"),
+            ("    16.2. Each animation shows the element (an axis with an arrow, a mirror plane, or the inversion center), then transparent copies of the molecule performing the operation.\n", "italic"),
+            ("    16.3. Choose which operations to animate: rotations (Cn), mirror planes, inversion, improper rotations (Sn).\n", "italic"),
+            ("    16.4. Display: 'show planes and axes' draws each operation's axis (with an arrow), mirror plane or inversion center; 'highlight atom and trace' follows the first moved atom and highlights in yellow the atom it lands on. Both are on by default.\n", "italic"),
+            ("    16.5. Tolerance: how far an atom may be from its symmetric partner. Use 'loose' for structures that are only nearly symmetric.\n", "italic"),
+            ("    16.6. Limits: molecules above 300 atoms, or a detection taking longer than 120 seconds, are skipped with a message.\n", "italic"),
+            ("17. With 'render as image' (Image tab), each animation becomes a folder of '.png' images; 'images per animation' sets how many.\n", "normal")
+        ],
         "image": [
             ("Image \n", "bold"),
-            ("15. Check 'render as image' to get a picture of the molecule instead of a 3D object. The options below it become available.\n", "normal"),
-            ("    15.1. The output type (Output tab) becomes '.png'.\n", "italic"),
-            ("    15.2. If 'is animation' is also checked (Input tab), every frame is saved as a '.png' inside a new folder named after the input file.\n", "italic"),
-            ("16. Image size: choose the size of the image's long side and its shape.\n", "normal"),
-            ("    16.1. Small 512 px (thumbnails), Medium 1024 px (web, default), Large 2048 px (slides), Extra large 4096 px (print, slower to render).\n", "italic"),
-            ("    16.2. Shapes: square (default), landscape 4:3 or 16:9, portrait 3:4, or 'fit molecule' (follows the molecule's outline). The resulting pixel size is shown next to them.\n", "italic"),
-            ("17. Camera: the whole molecule is always framed, with a small margin.\n", "normal"),
-            ("    17.1. view: 'best view' looks at the molecule's widest face with its longest direction horizontal; 'as in file' looks straight down the file's Z axis.\n", "italic"),
-            ("    17.2. projection: 'orthographic' has no perspective distortion (textbook look); 'perspective' makes closer atoms look bigger.\n", "italic"),
-            ("18. Background: 'transparent' (default), or 'solid color' and click 'choose...' to pick a color.\n", "normal"),
-            ("19. Lights: leave the list empty to keep the default lighting, or click 'add light' to set your own (they replace the default lighting).\n", "normal"),
-            ("    19.1. Choose 'point' (shines in every direction from its position) or 'sun' (parallel rays, set by its rotation). The fields a type doesn't use are greyed out.\n", "italic"),
-            ("    19.2. Positions are in Angstroms from the molecule's center, relative to the camera: x right, y up, z toward you. Rotations are in degrees.\n", "italic"),
-            ("    19.3. Strength: the first light starts 'high' (main light), the others 'low' (fill lights).\n", "italic"),
-            ("    19.4. Only the first light can cast shadows: use 'light 1 casts shadows' to turn them on or off.\n", "italic")
+            ("18. Check 'render as image' to get a picture of the molecule instead of a 3D object. The options below it become available.\n", "normal"),
+            ("    18.1. The output type (Output tab) becomes '.png'.\n", "italic"),
+            ("    18.2. If 'is animation' is also checked (Input tab), every frame is saved as a '.png' inside a new folder named after the input file.\n", "italic"),
+            ("19. Image size: choose the size of the image's long side and its shape.\n", "normal"),
+            ("    19.1. Small 512 px (thumbnails), Medium 1024 px (web, default), Large 2048 px (slides), Extra large 4096 px (print, slower to render).\n", "italic"),
+            ("    19.2. Shapes: square (default), landscape 4:3 or 16:9, portrait 3:4, or 'fit molecule' (follows the molecule's outline). The resulting pixel size is shown next to them.\n", "italic"),
+            ("20. Camera: the whole molecule is always framed, with a small margin.\n", "normal"),
+            ("    20.1. view: 'best view' looks at the molecule's widest face with its longest direction horizontal; 'as in file' looks straight down the file's Z axis.\n", "italic"),
+            ("    20.2. projection: 'orthographic' has no perspective distortion (textbook look); 'perspective' makes closer atoms look bigger.\n", "italic"),
+            ("21. Background: 'transparent' (default), or 'solid color' and click 'choose...' to pick a color.\n", "normal"),
+            ("22. Lights: leave the list empty to keep the default lighting, or click 'add light' to set your own (they replace the default lighting).\n", "normal"),
+            ("    22.1. Choose 'point' (shines in every direction from its position) or 'sun' (parallel rays, set by its rotation). The fields a type doesn't use are greyed out.\n", "italic"),
+            ("    22.2. Positions are in Angstroms from the molecule's center, relative to the camera: x right, y up, z toward you. Rotations are in degrees.\n", "italic"),
+            ("    22.3. Strength: the first light starts 'high' (main light), the others 'low' (fill lights).\n", "italic"),
+            ("    22.4. Only the first light can cast shadows: use 'light 1 casts shadows' to turn them on or off.\n", "italic")
         ],
         "output": [
             ("About the output\n", "bold"),
-            ("20. Select the output path for the 3D object to be rendered.\n", "normal"),
-            ("21. Select the file type for the 3D object: '.fbx', '.obj', '.dae', '.glb', '.stl', or '.usdz'.\n", "normal"),
-            ("    21.1. If you chose 'is animation' in the input tab, you can only render as '.fbx', '.glb', or '.usdz'.\n", "italic"),
-            ("    21.2. If you chose 'render as image' in the Image tab, the output type is '.png'.\n", "italic")
+            ("23. Select the output path for the 3D object to be rendered.\n", "normal"),
+            ("24. Select the file type for the 3D object: '.fbx', '.obj', '.dae', '.glb', '.stl', or '.usdz'.\n", "normal"),
+            ("    24.1. If you chose 'is animation' in the input tab, you can only render as '.fbx', '.glb', or '.usdz'.\n", "italic"),
+            ("    24.2. If you chose 'render as image' in the Image tab, the output type is '.png'.\n", "italic")
         ],
         "actions": [
             ("Actions you can do:\n", "bold"),
-            ("22. Click on 'Reset' to reset everything to the default values.\n", "normal"),
-            ("23. Click on 'Convert!' to convert your input into the 3D file according to what you selected.\n", "normal")
+            ("25. Click on 'Reset' to reset everything to the default values.\n", "normal"),
+            ("26. Click on 'Convert!' to convert your input into the 3D file according to what you selected.\n", "normal")
         ]
         # Add more instruction sets here as needed
     }

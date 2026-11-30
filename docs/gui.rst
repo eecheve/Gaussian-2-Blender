@@ -215,6 +215,34 @@ Styles Module
    :undoc-members:
    :show-inheritance:
 
+Symmetry Consent Dialog Module
+------------------------------
+.. automodule:: SymmetryConsentDialog
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Symmetry Error Dialog Module
+----------------------------
+.. automodule:: SymmetryErrorDialog
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Symmetry Installer Module
+-------------------------
+.. automodule:: SymmetryInstaller
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Symmetry Region Module
+----------------------
+.. automodule:: SymmetryRegion
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Text Redirector Module
 ------------------------
 .. automodule:: TextRedirector

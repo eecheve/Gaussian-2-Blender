@@ -28,7 +28,7 @@ class Main_Body(object):
                  atom_hl_list, bond_hl_list, forced_bonds_list, custom_bond_thresholds, animation_frames,
                  unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed",
                  unit_cell_boundary_color="white", hide_metal_metal_bonds=True,
-                 image_settings=None):
+                 image_settings=None, symmetry_settings=None):
         """
         Initializes the Main_Body class with input and output parameters.
 
@@ -63,6 +63,9 @@ class Main_Body(object):
         :param image_settings: (dict) Image tab settings (see ImageRenderer). When
                                "render_as_image" is true, Manage_Export renders PNG
                                image(s) instead of exporting a 3D file.
+        :param symmetry_settings: (dict) Symmetry tab settings (see SymmetryShowcase). When
+                                  "enabled" is true (molecules only, not animations), one
+                                  animation per class of symmetry operations is made.
         """
         self._readers: Dict[str, Callable[[], None]] = {
                     ".com":  self.Read_com_File,
@@ -80,6 +83,7 @@ class Main_Body(object):
         self.pipeline_for_mode: Dict[str, Callable[[], None]] = {
                     "unit_cell": self.Run_Unit_Cell_Mode,
                     "animation": self.Run_Animation_Mode,
+                    "symmetry":  self.Run_Symmetry_Mode,
                     "static":    self.Run_Static_Mode
                 }
 
@@ -111,6 +115,9 @@ class Main_Body(object):
         if image_settings is None:
             image_settings = {"render_as_image": False}
         self.image_settings = image_settings
+        if symmetry_settings is None:
+            symmetry_settings = {"enabled": False}
+        self.symmetry_settings = symmetry_settings
         self.lattice_vectors = []     # a, b, c (scaled) - .vasp only
         self._periodic_bonds = None   # cached CellBuilder.find_periodic_bonds result
         
@@ -748,6 +755,8 @@ class Main_Body(object):
             return "unit_cell"
         elif self.is_animation:
             return "animation"
+        elif self.symmetry_settings.get("enabled"):
+            return "symmetry"
         else:
             return "static"
 
@@ -818,6 +827,49 @@ class Main_Body(object):
         self.Highlight_Bonds()
         self.Delete_Forbidden_Bonds()
         self.Manage_Export("")
+
+    def Run_Symmetry_Mode(self):
+        """
+        Symmetry tab: builds the molecule once, then SymmetryShowcase detects
+        its point group and makes one animation per class of symmetry
+        operations, all inside output/<input name>/. Each animation is
+        exported in the chosen 3D format, or rendered as PNG frames when
+        "render as image" is on.
+
+        :return: None
+        """
+        self.Build_Molecule()
+        self.Highlight_Atoms()
+        self.Highlight_Bonds()
+        self.Delete_Forbidden_Bonds()
+        CameraFramer = self.get_module("CameraFramer")
+        molecule_points = CameraFramer.collect_bounding_points(bpy.context.scene)
+        SymmetryShowcase = self.get_module("SymmetryShowcase")
+        SymmetryAnimator = self.get_module("SymmetryAnimator")
+
+        def deliver_class(folder, file_name, frame_info, symmetry_metadata):
+            start, end, last = frame_info
+            if self.image_settings.get("render_as_image"):
+                ImageRenderer = self.get_module("ImageRenderer")
+                frames = SymmetryAnimator.image_frames(start, end,
+                                                       int(self.symmetry_settings.get("image_frames", 12)))
+                ImageRenderer.render_images(self.image_settings, folder, file_name,
+                                            source_name=self.i_file_name, frame_numbers=frames,
+                                            view_points=molecule_points,
+                                            extra_metadata={"symmetry": symmetry_metadata})
+                return
+            if self.o_file_type == ".glb":
+                Animate = self.get_module("Animate")
+                animated = []
+                for scene_object in bpy.context.scene.objects:
+                    if scene_object.animation_data and scene_object.animation_data.action:
+                        animated.append(scene_object)
+                Animate.force_nla_tracks_for_glb(animated, track_name=symmetry_metadata["element"])
+            Export_Data = self.get_module("Export_Data")
+            Export_Data.ExportAnimationAs(folder, file_name, self.o_file_type)
+
+        SymmetryShowcase.run(self.symmetry_settings, self.names_and_pos, self.o_folder_path,
+                             self.o_file_name, self.i_file_name, deliver_class)
 
     def Add_Metal_Metal_Rules(self):
         """
@@ -1083,7 +1135,8 @@ if __name__ == "__main__":
                                    params_data["unit_cell_display"],
                                    params_data["unit_cell_boundary_color"],
                                    params_data["hide_metal_metal_bonds"],
-                                   params_data["image_settings"])
+                                   params_data["image_settings"],
+                                   params_data["symmetry_settings"])
     main_body_instance.Obtain_Coords_Connect(main_body_instance.i_file_type)
     main_body_instance.Overwrite_Bonds_if_Needed()
     main_body_instance.Prepare_Atoms_and_Bonds()

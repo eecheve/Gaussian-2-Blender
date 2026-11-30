@@ -74,3 +74,6 @@ desktop.ini
 
 # ----- config -------
 scripts/t2b_config.json
+
+# ----- symmetry support (installed by the Symmetry tab, ~200 MB) -----
+external_libs/

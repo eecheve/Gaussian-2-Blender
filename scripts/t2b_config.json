@@ -2,12 +2,12 @@
     "input": {
         "type": ".com",
         "paths": "C:/Users/User/G2B/Gaussian-2-Blender/input_examples/com_files/organic",
-        "names": "E-2-fluorovinyloxytrimethylsilane.com"
+        "names": "methane.com"
     },
     "output": {
         "path": "C:\\Users\\User\\G2B\\Gaussian-2-Blender\\output\\",
-        "name": "E-2-fluorovinyloxytrimethylsilane",
-        "type": ".png"
+        "name": "methane",
+        "type": ".glb"
     },
     "model": {
         "type": "Ball-and-Stick"
@@ -31,7 +31,7 @@
     "unit_cell_boundary_color": "white",
     "hide_metal_metal_bonds": true,
     "image": {
-        "render_as_image": true,
+        "render_as_image": false,
         "size": 1024,
         "shape": "square",
         "view": "best",
@@ -39,5 +39,16 @@
         "background": "transparent",
         "lights": [],
         "light_1_casts_shadows": false
+    },
+    "symmetry": {
+        "enabled": true,
+        "tolerance": 0.15,
+        "show_elements": true,
+        "trace": true,
+        "image_frames": 12,
+        "rotations": true,
+        "mirror_planes": true,
+        "inversion": true,
+        "improper_rotations": true
     }
 }

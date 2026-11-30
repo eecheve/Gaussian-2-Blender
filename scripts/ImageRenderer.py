@@ -57,8 +57,9 @@ def output_paths(output_folder, output_name, frame_numbers):
     return paths
 
 
-def build_metadata(camera, center, width, height, source_name, frame_index, engine_name, background):
-    return {
+def build_metadata(camera, center, width, height, source_name, frame_index, engine_name, background,
+                   extra_metadata=None):
+    metadata = {
         "version": METADATA_VERSION,
         "source": source_name,
         "frame": frame_index,
@@ -68,15 +69,23 @@ def build_metadata(camera, center, width, height, source_name, frame_index, engi
         "image": {"width": width, "height": height},
         "render": {"engine": engine_name, "background": background},
     }
+    if extra_metadata:
+        metadata.update(extra_metadata)
+    return metadata
 
 
-def render_images(image_settings, output_folder, output_name, source_name, frame_numbers=None):
+def render_images(image_settings, output_folder, output_name, source_name, frame_numbers=None,
+                  view_points=None, extra_metadata=None):
     """
     :param image_settings: the GUI's Image tab settings (ImageRegion.get_image_settings).
     :param output_folder: folder for the image(s).
     :param output_name: file name without extension (animations: also the folder name).
     :param source_name: input file name, stored in the metadata.
     :param frame_numbers: Blender frame numbers of the input frames, or None for one image.
+    :param view_points: optional points that decide the "best view" orientation
+                        (symmetry mode passes the molecule alone, so the view
+                        doesn't change with each element's axis or plane).
+    :param extra_metadata: optional dict added to every image's metadata.
     """
     scene = bpy.context.scene
 
@@ -93,7 +102,11 @@ def render_images(image_settings, output_folder, output_name, source_name, frame
     points_array = CameraFramer.points_to_array(points)
     center, radius = CameraFramer.center_and_radius(points_array)
 
-    rotation = CameraFramer.view_rotation(image_settings.get("view", "best"), points_array)
+    if view_points:
+        orientation_array = CameraFramer.points_to_array(view_points)
+    else:
+        orientation_array = points_array
+    rotation = CameraFramer.view_rotation(image_settings.get("view", "best"), orientation_array)
     width, height = image_dimensions(image_settings, points_array, rotation)
     RenderSettings.apply_output_settings(scene, width, height)
 
@@ -120,6 +133,6 @@ def render_images(image_settings, output_folder, output_name, source_name, frame
         if background != "transparent":
             BackgroundCompositor.composite_over_color(path, background)
         metadata = build_metadata(camera, center, width, height, source_name, frame_index,
-                                  engine_name, background)
+                                  engine_name, background, extra_metadata)
         PngMetadata.embed_metadata(path, metadata)
         print(f"Image render: saved {path}")

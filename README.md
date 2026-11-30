@@ -33,6 +33,23 @@ TheorChem-2-Blender is a tool that allows users to convert a various computation
 - For example, the file `Ice.com` is located in the `input_examples\com_files\inorganic\` folder.
 - The `output` folder starts empty and is the default location for 3D renderings from the tool.
 
+## OPTIONAL: SYMMETRY SUPPORT
+The `Symmetry` tab animates the symmetry operations of a molecule. It needs [pymatgen](https://pymatgen.org)
+(free, open source, MIT licence), which is **not** included with TheorChem2Blender and is only installed if you ask for it:
+
+- Click `install symmetry support` in the `Symmetry` tab. A window shows exactly what will be installed, from where
+  (pypi.org), into which folder and how big it is (about 50 MB download, 200 MB on disk). Nothing is installed unless you click `Install`.
+- Everything goes into one folder, `external_libs/py<version>` inside the TheorChem2Blender folder, using Blender's own Python.
+  Nothing else on your computer or in Blender changes. `remove symmetry support` deletes that folder.
+- Every downloaded file is checked against the checksum listed in `external_data/symmetry_requirements.txt`.
+  If a file doesn't match, nothing is installed; please report it to emmanuel.echeverri@upr.edu.
+
+Manual install (offline or IT-managed computers), with Blender's Python (adjust the paths and the Python version, e.g. `py311` for Python 3.11):
+```bash
+"<Blender folder>/<version>/python/bin/python.exe" -m pip install --require-hashes --no-deps --only-binary=:all: --target "<TheorChem2Blender folder>/external_libs/py311" -r "<TheorChem2Blender folder>/external_data/symmetry_requirements.txt"
+```
+Licences of third-party software: see `THIRD_PARTY_LICENSES.md`.
+
 ## FOR DEVELOPERS
 
 ### DOCUMENTATION:

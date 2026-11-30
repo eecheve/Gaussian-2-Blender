@@ -243,3 +243,59 @@ PNG Metadata Module
    :undoc-members:
    :show-inheritance:
    :no-index:
+
+Symmetry Showcase Module
+------------------------
+.. automodule:: SymmetryShowcase
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry Runner Module
+----------------------
+.. automodule:: SymmetryRunner
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry Detector Module
+------------------------
+.. automodule:: SymmetryDetector
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry Elements Module
+------------------------
+.. automodule:: SymmetryElements
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry Element Builder Module
+-------------------------------
+.. automodule:: SymmetryElementBuilder
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Ghost Builder Module
+--------------------
+.. automodule:: GhostBuilder
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry Animator Module
+------------------------
+.. automodule:: SymmetryAnimator
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:

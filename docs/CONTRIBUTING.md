@@ -1,7 +1,7 @@
 # Contributing to Gaussian-2-Blender
 
 Thank you for considering contributing to Gaussian-2-Blender! Your help is greatly appreciated. 
-*NOTE: This file was created with the aid of a LLM tool.*
+*NOTE: This file was created with the aid of a LLM tool. (February 2026)* 
 
 Please take a moment to review this guide before making contributions.
 

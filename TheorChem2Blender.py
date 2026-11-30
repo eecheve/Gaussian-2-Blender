@@ -25,6 +25,7 @@ from gui.HighlighterRegion import HighlighterRegion
 from gui.OutputRegion import OutputRegion
 from gui.OutputRegion import STANDARD_OUTPUT_TYPES, ANIMATION_OUTPUT_TYPES, IMAGE_OUTPUT_TYPES
 from gui.ImageRegion import ImageRegion
+from gui.SymmetryRegion import SymmetryRegion
 from gui.ConsoleRegion import ConsoleRegion
 from gui.IonRegion import IonRegion
 from gui.UnitCellRegion import UnitCellRegion
@@ -231,7 +232,19 @@ class TheorChem2BlenderTabSystem:
         self.place(self.unit_cell_region, row=0, column=0, sticky="new")
         self.notebook.tab(self.unit_cell_tab, state="disabled")
 
-        # Tab 5: Image
+        # Tab 5: Symmetry (single molecules only - see update_symmetry_tab_state)
+        self.symmetry_tab = ttk.Frame(self.notebook)
+        self.notebook.add(self.symmetry_tab, text="Symmetry")
+        self.symmetry_info_container, self.symmetry_content_container = \
+            self._build_tab_containers(self.symmetry_tab)
+        self.initialize_symmetry_region(
+            info_parent=self.symmetry_info_container.content_frame,
+            content_parent=self.symmetry_content_container.content_frame
+        )
+        self.place(self.symmetry_info, row=0, column=0, sticky="nsew")
+        self.place(self.symmetry_region, row=0, column=0, padx=2, pady=2, sticky="new")
+
+        # Tab 6: Image
         self.image_tab = ttk.Frame(self.notebook)
         self.notebook.add(self.image_tab, text="Image")
         self.image_info_container, self.image_content_container = self._build_tab_containers(self.image_tab)
@@ -242,7 +255,7 @@ class TheorChem2BlenderTabSystem:
         self.place(self.image_info, row=0, column=0, sticky="nsew")
         self.place(self.image_region, row=0, column=0, padx=2, pady=2, sticky="new")
 
-        # Tab 6: Output
+        # Tab 7: Output
         self.output_tab = ttk.Frame(self.notebook)
         self.notebook.add(self.output_tab, text="Output")
         self.output_info_container, self.output_content_container = self._build_tab_containers(self.output_tab)
@@ -253,7 +266,7 @@ class TheorChem2BlenderTabSystem:
         self.place(self.output_info, row=0, column=0, sticky="nsew")
         self.place(self.output_region, row=0, column=0, padx=2, pady=2, sticky="new")
 
-        # Tab 7: Actions
+        # Tab 8: Actions
         # This one's content container is NOT scrollable, on purpose: its
         # buttons are deliberately anchored to the bottom-right corner using a
         # spacer row that expands to soak up all the container's leftover
@@ -315,6 +328,15 @@ class TheorChem2BlenderTabSystem:
                                           title="Unit Cell Instructions", button_name="Unit Cell Help")
         self.unit_cell_region = UnitCellRegion(content_parent)
 
+    def initialize_symmetry_region(self, info_parent, content_parent):
+        self.symmetry_info = Information(info_parent, instructions=Instructions.get("symmetry"),
+                                         title="Symmetry Instructions", button_name="Symmetry Help")
+        self.symmetry_region = SymmetryRegion(
+            content_parent, t2b_folder=self.g2b_path,
+            get_blender_folder=lambda: self.blender_path_region.var_blenderPath.get(),
+            log_path=self.output_log_path,
+            on_symmetry_toggle=self.handle_symmetry_toggle)
+
     def initialize_image_region(self, info_parent, content_parent):
         self.image_info = Information(info_parent, instructions=Instructions.get("image"),
                                       title="Image Instructions", button_name="Image Help")
@@ -350,6 +372,7 @@ class TheorChem2BlenderTabSystem:
         - `highlight_region`: clears and disables the atom/bond highlighting options.
         - `ion_region`: clears the ionic radii selections.
         - `image_region`: unchecks "render as image" and resets the background.
+        - `symmetry_region`: unchecks "show symmetry operations" and resets its options.
         - `refresh_output_types`: the output type list follows the reset checkboxes.
         """
         self.blender_path_region.var_blenderPath.set(self.str_blenderPath)
@@ -359,6 +382,7 @@ class TheorChem2BlenderTabSystem:
         self.input_region.reset_widget_bg_colors()
         self.ion_region.clear_radii_variables()
         self.image_region.reset()
+        self.symmetry_region.reset()
         self.refresh_output_types()
 
     def set_input_widgets_state(self, state):
@@ -385,6 +409,7 @@ class TheorChem2BlenderTabSystem:
             self.highlight_region,
             self.ion_region,
             self.unit_cell_region,
+            self.symmetry_region,
             self.image_region,
             self.output_region,
         ]
@@ -445,6 +470,7 @@ class TheorChem2BlenderTabSystem:
 
         if state == tk.DISABLED:
             self.notebook.tab(self.unit_cell_tab, state=state)
+            self.notebook.tab(self.symmetry_tab, state=state)
         else:
             self.handle_input_type_change(self.input_region.var_inputTypes.get())
 
@@ -511,6 +537,7 @@ class TheorChem2BlenderTabSystem:
         unit_cell_boundary_color = self.unit_cell_region.get_boundary_color() #white (default) or black
         hide_metal_metal_bonds = self.unit_cell_region.get_hide_metal_metal_bonds() #True by default
         image_settings = self.image_region.get_image_settings() #Image tab ("render as image")
+        symmetry_settings = self.symmetry_region.get_symmetry_settings() #Symmetry tab
 
         if not self.exceptions_test_passed(i_names, o_path):
             print("Conversion aborted: input validation failed. Check the console for details.")
@@ -541,6 +568,7 @@ class TheorChem2BlenderTabSystem:
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
             hide_metal_metal_bonds=hide_metal_metal_bonds, image_settings=image_settings,
+            symmetry_settings=symmetry_settings,
         )
 
     def exceptions_test_passed(self, i_names, o_path):
@@ -639,7 +667,8 @@ class TheorChem2BlenderTabSystem:
                                  is_anim, hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                                  unit_cell_repeats, miller_indices, polyhedra_centers,
                                  unit_cell_display="closed", unit_cell_boundary_color="white",
-                                 hide_metal_metal_bonds=True, image_settings=None):
+                                 hide_metal_metal_bonds=True, image_settings=None,
+                                 symmetry_settings=None):
         """
         Kicks off a queue of Blender conversions, one file at a time.
 
@@ -664,6 +693,7 @@ class TheorChem2BlenderTabSystem:
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
             hide_metal_metal_bonds=hide_metal_metal_bonds, image_settings=image_settings,
+            symmetry_settings=symmetry_settings,
         )
         self.action_region.btn_convert.config(state=tk.DISABLED)
         self.set_input_widgets_state(tk.DISABLED)
@@ -702,6 +732,7 @@ class TheorChem2BlenderTabSystem:
             args["miller_indices"], args["polyhedra_centers"],
             args["unit_cell_display"], args["unit_cell_boundary_color"],
             args["hide_metal_metal_bonds"], args["image_settings"],
+            args["symmetry_settings"],
         )
 
         self._conversion_thread = threading.Thread(
@@ -763,7 +794,7 @@ class TheorChem2BlenderTabSystem:
                     hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                     unit_cell_repeats, miller_indices, polyhedra_centers,
                     unit_cell_display="closed", unit_cell_boundary_color="white",
-                    hide_metal_metal_bonds=True, image_settings=None):
+                    hide_metal_metal_bonds=True, image_settings=None, symmetry_settings=None):
         """
         Collects GUI input and writes it to a structured JSON file for Blender processing.
 
@@ -814,7 +845,8 @@ class TheorChem2BlenderTabSystem:
             "unit_cell_display": unit_cell_display,  # closed | minimal | clipped (.vasp only)
             "unit_cell_boundary_color": unit_cell_boundary_color,  # white | black
             "hide_metal_metal_bonds": hide_metal_metal_bonds,  # unit cells: skip metal-metal bonds
-            "image": image_settings if image_settings else {"render_as_image": False}  # Image tab
+            "image": image_settings if image_settings else {"render_as_image": False},  # Image tab
+            "symmetry": symmetry_settings if symmetry_settings else {"enabled": False}  # Symmetry tab
         }
 
         # Add custom bond thresholds if there is any
@@ -897,9 +929,26 @@ class TheorChem2BlenderTabSystem:
     def handle_animation_toggle(self, is_animation):
         self.refresh_output_types()
         self.input_region.restrict_input_types_for_animation(is_animation)
+        self.update_symmetry_tab_state()
 
     def handle_render_as_image_toggle(self, is_image):
+        self.symmetry_region.set_image_mode(is_image)
         self.refresh_output_types()
+
+    def handle_symmetry_toggle(self, is_symmetry):
+        self.refresh_output_types()
+
+    def update_symmetry_tab_state(self):
+        """
+        The Symmetry tab is for single molecules: .com/.xyz/.mol2 input,
+        not trajectories ("is animation") and not crystals (.vasp).
+        """
+        input_type = self.input_region.var_inputTypes.get()
+        allowed = input_type in (".com", ".xyz", ".mol2") and not self.input_region.var_isAnimation.get()
+        self.symmetry_region.set_allowed(allowed)
+        self.notebook.tab(self.symmetry_tab, state="normal" if allowed else "disabled")
+        if not allowed and self.notebook.select() == str(self.symmetry_tab):
+            self.notebook.select(0)
 
     def refresh_output_types(self):
         """
@@ -908,12 +957,13 @@ class TheorChem2BlenderTabSystem:
         can overwrite the other's restriction:
         - "render as image" (Image tab) -> image types, with or without
           animation (an animation becomes a folder of .png frames).
-        - "is animation" (Input tab) -> 3D formats that keep keyframes.
-        - neither -> every 3D format.
+        - "is animation" (Input tab) or "show symmetry operations" (Symmetry
+          tab) -> 3D formats that keep keyframes.
+        - none of these -> every 3D format.
         """
         if self.image_region.is_render_as_image():
             allowed_types = IMAGE_OUTPUT_TYPES
-        elif self.input_region.var_isAnimation.get():
+        elif self.input_region.var_isAnimation.get() or self.symmetry_region.is_enabled():
             allowed_types = ANIMATION_OUTPUT_TYPES
         else:
             allowed_types = STANDARD_OUTPUT_TYPES
@@ -928,6 +978,8 @@ class TheorChem2BlenderTabSystem:
         # Unit cell mode (.vasp) and animation mode are mutually exclusive -
         # see Main_Body.py's Get_Processing_Mode.
         self.input_region.set_animation_allowed(input_type != ".vasp")
+        if hasattr(self, "symmetry_region"):
+            self.update_symmetry_tab_state()
 
     def extract_all_frames(self, xyz_file_path):
         """

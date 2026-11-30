@@ -11,3 +11,13 @@ Program development
 Program applications
 ---------------------
 - `[Application for a VR Learning Environment] <https://pubs.acs.org/doi/10.1021/acs.jchemed.2c00398>`_
+
+Third-party software
+--------------------
+Symmetry detection (Symmetry tab) uses pymatgen's ``PointGroupAnalyzer``, MIT licence
+(see ``THIRD_PARTY_LICENSES.md``). If you publish symmetry results made with T2B, please also cite:
+
+- S. P. Ong, W. D. Richards, A. Jain, G. Hautier, M. Kocher, S. Cholia, D. Gunter, V. L. Chevrier,
+  K. A. Persson, G. Ceder. *Python Materials Genomics (pymatgen): A robust, open-source python library
+  for materials analysis.* Computational Materials Science 68 (2013) 314-319.
+  `doi:10.1016/j.commatsci.2012.10.028 <https://doi.org/10.1016/j.commatsci.2012.10.028>`_

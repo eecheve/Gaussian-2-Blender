@@ -429,7 +429,7 @@ def bake_for_fbx(element_list, bond_list, end_frame):
         )
     print("12.3: Baking complete!")
 
-def force_nla_tracks_for_glb(objects):
+def force_nla_tracks_for_glb(objects, track_name=GLB_NLA_TRACK_NAME):
     """
     Ensures that each object has its baked action pushed to an NLA track,
     which is required for GLB export to include animations.
@@ -441,6 +441,7 @@ def force_nla_tracks_for_glb(objects):
     one separate glTF animation per object, which is the bug this fixes.
 
     :param objects: List of objects to process
+    :param track_name: Name of the glTF animation (symmetry mode names it after the element)
     """
     pushed_count = 0
     skipped_count = 0
@@ -452,13 +453,13 @@ def force_nla_tracks_for_glb(objects):
         if action:
             # Create a new NLA track and push the action into it
             track = obj.animation_data.nla_tracks.new()
-            track.name = GLB_NLA_TRACK_NAME
+            track.name = track_name
             #strip = track.strips.new(action.name, action.frame_range[0], action)
             track.strips.new(action.name, int(action.frame_range[0]), action)
             pushed_count += 1
         else:
             skipped_count += 1
-    print(f"Pushed {pushed_count} action(s) to NLA tracks, all named '{GLB_NLA_TRACK_NAME}' ({skipped_count} object(s) had no action)")
+    print(f"Pushed {pushed_count} action(s) to NLA tracks, all named '{track_name}' ({skipped_count} object(s) had no action)")
 
 
 def bake_for_glb(element_list, bond_list, end_frame):
