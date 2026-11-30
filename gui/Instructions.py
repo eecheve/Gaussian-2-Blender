@@ -72,16 +72,35 @@ class Instructions:
             ("    13.2. Any atom of that element with three or more bonded neighbors will get a convex-hull polyhedron built around it.\n", "italic"),
             ("14. Click 'Clear' to reset unit cell boundaries, growth, Miller planes, and polyhedra back to empty.\n", "normal")
         ],
+        "image": [
+            ("Image \n", "bold"),
+            ("15. Check 'render as image' to get a picture of the molecule instead of a 3D object. The options below it become available.\n", "normal"),
+            ("    15.1. The output type (Output tab) becomes '.png'.\n", "italic"),
+            ("    15.2. If 'is animation' is also checked (Input tab), every frame is saved as a '.png' inside a new folder named after the input file.\n", "italic"),
+            ("16. Image size: choose the size of the image's long side and its shape.\n", "normal"),
+            ("    16.1. Small 512 px (thumbnails), Medium 1024 px (web, default), Large 2048 px (slides), Extra large 4096 px (print, slower to render).\n", "italic"),
+            ("    16.2. Shapes: square (default), landscape 4:3 or 16:9, portrait 3:4, or 'fit molecule' (follows the molecule's outline). The resulting pixel size is shown next to them.\n", "italic"),
+            ("17. Camera: the whole molecule is always framed, with a small margin.\n", "normal"),
+            ("    17.1. view: 'best view' looks at the molecule's widest face with its longest direction horizontal; 'as in file' looks straight down the file's Z axis.\n", "italic"),
+            ("    17.2. projection: 'orthographic' has no perspective distortion (textbook look); 'perspective' makes closer atoms look bigger.\n", "italic"),
+            ("18. Background: 'transparent' (default), or 'solid color' and click 'choose...' to pick a color.\n", "normal"),
+            ("19. Lights: leave the list empty to keep the default lighting, or click 'add light' to set your own (they replace the default lighting).\n", "normal"),
+            ("    19.1. Choose 'point' (shines in every direction from its position) or 'sun' (parallel rays, set by its rotation). The fields a type doesn't use are greyed out.\n", "italic"),
+            ("    19.2. Positions are in Angstroms from the molecule's center, relative to the camera: x right, y up, z toward you. Rotations are in degrees.\n", "italic"),
+            ("    19.3. Strength: the first light starts 'high' (main light), the others 'low' (fill lights).\n", "italic"),
+            ("    19.4. Only the first light can cast shadows: use 'light 1 casts shadows' to turn them on or off.\n", "italic")
+        ],
         "output": [
             ("About the output\n", "bold"),
-            ("15. Select the output path for the 3D object to be rendered.\n", "normal"),
-            ("16. Select the file type for the 3D object: '.fbx', '.obj', '.dae', '.glb', '.stl', or '.usdz'.\n", "normal"),
-            ("    16.1. If you chose 'is animation' in the input tab, you can only render as '.fbx', '.glb', or '.usdz'.\n", "italic")
+            ("20. Select the output path for the 3D object to be rendered.\n", "normal"),
+            ("21. Select the file type for the 3D object: '.fbx', '.obj', '.dae', '.glb', '.stl', or '.usdz'.\n", "normal"),
+            ("    21.1. If you chose 'is animation' in the input tab, you can only render as '.fbx', '.glb', or '.usdz'.\n", "italic"),
+            ("    21.2. If you chose 'render as image' in the Image tab, the output type is '.png'.\n", "italic")
         ],
         "actions": [
             ("Actions you can do:\n", "bold"),
-            ("17. Click on 'Reset' to reset everything to the default values.\n", "normal"),
-            ("18. Click on 'Convert!' to convert your input into the 3D file according to what you selected.\n", "normal")
+            ("22. Click on 'Reset' to reset everything to the default values.\n", "normal"),
+            ("23. Click on 'Convert!' to convert your input into the 3D file according to what you selected.\n", "normal")
         ]
         # Add more instruction sets here as needed
     }

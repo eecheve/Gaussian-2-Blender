@@ -195,3 +195,51 @@ Scene Cleaner Module
    :undoc-members:
    :show-inheritance:
    :no-index:
+
+Image Renderer Module
+---------------------
+.. automodule:: ImageRenderer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Render Settings Module
+----------------------
+.. automodule:: RenderSettings
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Camera Framer Module
+--------------------
+.. automodule:: CameraFramer
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Light Builder Module
+--------------------
+.. automodule:: LightBuilder
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Background Compositor Module
+----------------------------
+.. automodule:: BackgroundCompositor
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+PNG Metadata Module
+-------------------
+.. automodule:: PngMetadata
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:

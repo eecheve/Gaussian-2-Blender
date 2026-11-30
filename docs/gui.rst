@@ -18,6 +18,13 @@ Actions Region Module
    :undoc-members:
    :show-inheritance:
 
+Background Picker Module
+------------------------
+.. automodule:: BackgroundPicker
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
 Blender Path Module
 ----------------------
 .. automodule:: BlenderPath
@@ -28,6 +35,13 @@ Blender Path Module
 Bond Conventions Module
 -----------------------
 .. automodule:: BondConventions
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Camera Section Module
+---------------------
+.. automodule:: CameraSection
    :members:
    :undoc-members:
    :show-inheritance:
@@ -63,6 +77,20 @@ Data Paths Module
 Highlighter Region Module
 -------------------------
 .. automodule:: HighlighterRegion
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Image Region Module
+-------------------
+.. automodule:: ImageRegion
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Image Size Section Module
+-------------------------
+.. automodule:: ImageSizeSection
    :members:
    :undoc-members:
    :show-inheritance:
@@ -113,6 +141,27 @@ Ion Region Module
 Labeled Combo Row Module
 --------------------------
 .. automodule:: LabeledComboRow
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Light Row Module
+----------------
+.. automodule:: LightRow
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Lights Section Module
+---------------------
+.. automodule:: LightsSection
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Number Entry Module
+-------------------
+.. automodule:: NumberEntry
    :members:
    :undoc-members:
    :show-inheritance:

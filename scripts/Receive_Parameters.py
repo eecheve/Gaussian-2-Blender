@@ -58,7 +58,9 @@ def get_parameters_data(json_path):
         # "white" (default) or "black" unit cell boundary edges.
         "unit_cell_boundary_color": config.get("unit_cell_boundary_color", "white"),
         # Unit Cells tab: skip bonds between two metal atoms (on by default).
-        "hide_metal_metal_bonds": bool(config.get("hide_metal_metal_bonds", True))
+        "hide_metal_metal_bonds": bool(config.get("hide_metal_metal_bonds", True)),
+        # Image tab ("render as image"); missing in older configs -> 3D export.
+        "image_settings": config.get("image", {"render_as_image": False})
         #"polyhedra_centers": config.get("polyhedra_centers", [])
     }
 

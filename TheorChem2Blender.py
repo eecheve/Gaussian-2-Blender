@@ -23,6 +23,8 @@ from gui.BlenderPath import BlenderPath
 from gui.InputRegion import InputRegion
 from gui.HighlighterRegion import HighlighterRegion
 from gui.OutputRegion import OutputRegion
+from gui.OutputRegion import STANDARD_OUTPUT_TYPES, ANIMATION_OUTPUT_TYPES, IMAGE_OUTPUT_TYPES
+from gui.ImageRegion import ImageRegion
 from gui.ConsoleRegion import ConsoleRegion
 from gui.IonRegion import IonRegion
 from gui.UnitCellRegion import UnitCellRegion
@@ -229,7 +231,18 @@ class TheorChem2BlenderTabSystem:
         self.place(self.unit_cell_region, row=0, column=0, sticky="new")
         self.notebook.tab(self.unit_cell_tab, state="disabled")
 
-        # Tab 5: Output
+        # Tab 5: Image
+        self.image_tab = ttk.Frame(self.notebook)
+        self.notebook.add(self.image_tab, text="Image")
+        self.image_info_container, self.image_content_container = self._build_tab_containers(self.image_tab)
+        self.initialize_image_region(
+            info_parent=self.image_info_container.content_frame,
+            content_parent=self.image_content_container.content_frame
+        )
+        self.place(self.image_info, row=0, column=0, sticky="nsew")
+        self.place(self.image_region, row=0, column=0, padx=2, pady=2, sticky="new")
+
+        # Tab 6: Output
         self.output_tab = ttk.Frame(self.notebook)
         self.notebook.add(self.output_tab, text="Output")
         self.output_info_container, self.output_content_container = self._build_tab_containers(self.output_tab)
@@ -240,7 +253,7 @@ class TheorChem2BlenderTabSystem:
         self.place(self.output_info, row=0, column=0, sticky="nsew")
         self.place(self.output_region, row=0, column=0, padx=2, pady=2, sticky="new")
 
-        # Tab 6: Actions
+        # Tab 7: Actions
         # This one's content container is NOT scrollable, on purpose: its
         # buttons are deliberately anchored to the bottom-right corner using a
         # spacer row that expands to soak up all the container's leftover
@@ -302,6 +315,12 @@ class TheorChem2BlenderTabSystem:
                                           title="Unit Cell Instructions", button_name="Unit Cell Help")
         self.unit_cell_region = UnitCellRegion(content_parent)
 
+    def initialize_image_region(self, info_parent, content_parent):
+        self.image_info = Information(info_parent, instructions=Instructions.get("image"),
+                                      title="Image Instructions", button_name="Image Help")
+        self.image_region = ImageRegion(content_parent,
+                                        on_render_as_image_toggle=self.handle_render_as_image_toggle)
+
     def initialize_output_region(self, info_parent, content_parent):
         self.output_info = Information(info_parent, instructions=Instructions.get("output"),
                                         title="Output Instructions", button_name="Output Help")
@@ -330,6 +349,8 @@ class TheorChem2BlenderTabSystem:
         - `input_region`: clears the selected input file(s) and reverts widget background colors.
         - `highlight_region`: clears and disables the atom/bond highlighting options.
         - `ion_region`: clears the ionic radii selections.
+        - `image_region`: unchecks "render as image" and resets the background.
+        - `refresh_output_types`: the output type list follows the reset checkboxes.
         """
         self.blender_path_region.var_blenderPath.set(self.str_blenderPath)
         self.output_region.var_outputPath.set(self.output_region.def_outputPath)
@@ -337,6 +358,8 @@ class TheorChem2BlenderTabSystem:
         self.highlight_region.reset_highlighter_options()
         self.input_region.reset_widget_bg_colors()
         self.ion_region.clear_radii_variables()
+        self.image_region.reset()
+        self.refresh_output_types()
 
     def set_input_widgets_state(self, state):
         """
@@ -362,6 +385,7 @@ class TheorChem2BlenderTabSystem:
             self.highlight_region,
             self.ion_region,
             self.unit_cell_region,
+            self.image_region,
             self.output_region,
         ]
         if state == tk.DISABLED:
@@ -413,6 +437,7 @@ class TheorChem2BlenderTabSystem:
             self.input_tab,
             self.customization_tab,
             self.ion_tab,
+            self.image_tab,
             self.output_tab,
         ]
         for tab in tabs_to_toggle:
@@ -485,6 +510,7 @@ class TheorChem2BlenderTabSystem:
         unit_cell_display = self.unit_cell_region.get_cell_display_mode() #closed (default), minimal, or clipped
         unit_cell_boundary_color = self.unit_cell_region.get_boundary_color() #white (default) or black
         hide_metal_metal_bonds = self.unit_cell_region.get_hide_metal_metal_bonds() #True by default
+        image_settings = self.image_region.get_image_settings() #Image tab ("render as image")
 
         if not self.exceptions_test_passed(i_names, o_path):
             print("Conversion aborted: input validation failed. Check the console for details.")
@@ -514,7 +540,7 @@ class TheorChem2BlenderTabSystem:
             custom_thresholds=custom_thresholds, unit_cell_repeats=unit_cell_repeats,
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
-            hide_metal_metal_bonds=hide_metal_metal_bonds,
+            hide_metal_metal_bonds=hide_metal_metal_bonds, image_settings=image_settings,
         )
 
     def exceptions_test_passed(self, i_names, o_path):
@@ -613,7 +639,7 @@ class TheorChem2BlenderTabSystem:
                                  is_anim, hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                                  unit_cell_repeats, miller_indices, polyhedra_centers,
                                  unit_cell_display="closed", unit_cell_boundary_color="white",
-                                 hide_metal_metal_bonds=True):
+                                 hide_metal_metal_bonds=True, image_settings=None):
         """
         Kicks off a queue of Blender conversions, one file at a time.
 
@@ -637,7 +663,7 @@ class TheorChem2BlenderTabSystem:
             custom_thresholds=custom_thresholds, unit_cell_repeats=unit_cell_repeats,
             miller_indices=miller_indices, polyhedra_centers=polyhedra_centers,
             unit_cell_display=unit_cell_display, unit_cell_boundary_color=unit_cell_boundary_color,
-            hide_metal_metal_bonds=hide_metal_metal_bonds,
+            hide_metal_metal_bonds=hide_metal_metal_bonds, image_settings=image_settings,
         )
         self.action_region.btn_convert.config(state=tk.DISABLED)
         self.set_input_widgets_state(tk.DISABLED)
@@ -675,7 +701,7 @@ class TheorChem2BlenderTabSystem:
             args["custom_thresholds"], args["unit_cell_repeats"],
             args["miller_indices"], args["polyhedra_centers"],
             args["unit_cell_display"], args["unit_cell_boundary_color"],
-            args["hide_metal_metal_bonds"],
+            args["hide_metal_metal_bonds"], args["image_settings"],
         )
 
         self._conversion_thread = threading.Thread(
@@ -737,7 +763,7 @@ class TheorChem2BlenderTabSystem:
                     hl_atoms, hl_bonds, forced_bonds, custom_thresholds,
                     unit_cell_repeats, miller_indices, polyhedra_centers,
                     unit_cell_display="closed", unit_cell_boundary_color="white",
-                    hide_metal_metal_bonds=True):
+                    hide_metal_metal_bonds=True, image_settings=None):
         """
         Collects GUI input and writes it to a structured JSON file for Blender processing.
 
@@ -787,7 +813,8 @@ class TheorChem2BlenderTabSystem:
             "polyhedra_centers": polyhedra_centers if polyhedra_centers else [],
             "unit_cell_display": unit_cell_display,  # closed | minimal | clipped (.vasp only)
             "unit_cell_boundary_color": unit_cell_boundary_color,  # white | black
-            "hide_metal_metal_bonds": hide_metal_metal_bonds  # unit cells: skip metal-metal bonds
+            "hide_metal_metal_bonds": hide_metal_metal_bonds,  # unit cells: skip metal-metal bonds
+            "image": image_settings if image_settings else {"render_as_image": False}  # Image tab
         }
 
         # Add custom bond thresholds if there is any
@@ -868,8 +895,29 @@ class TheorChem2BlenderTabSystem:
             raise ValueError(f"Animations with {i_type} files are not supported at the moment.")
     
     def handle_animation_toggle(self, is_animation):
-        self.output_region.restrict_output_types_for_animation(is_animation)
+        self.refresh_output_types()
         self.input_region.restrict_input_types_for_animation(is_animation)
+
+    def handle_render_as_image_toggle(self, is_image):
+        self.refresh_output_types()
+
+    def refresh_output_types(self):
+        """
+        Sets the Output tab's file types from the two checkboxes that
+        restrict them. Both are read here, in one place, so neither one
+        can overwrite the other's restriction:
+        - "render as image" (Image tab) -> image types, with or without
+          animation (an animation becomes a folder of .png frames).
+        - "is animation" (Input tab) -> 3D formats that keep keyframes.
+        - neither -> every 3D format.
+        """
+        if self.image_region.is_render_as_image():
+            allowed_types = IMAGE_OUTPUT_TYPES
+        elif self.input_region.var_isAnimation.get():
+            allowed_types = ANIMATION_OUTPUT_TYPES
+        else:
+            allowed_types = STANDARD_OUTPUT_TYPES
+        self.output_region.set_allowed_output_types(allowed_types)
 
     def handle_input_type_change(self, input_type):
         state = "normal" if input_type == ".vasp" else "disabled"

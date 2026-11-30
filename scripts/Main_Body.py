@@ -27,7 +27,8 @@ class Main_Body(object):
                  represent_type, o_file_type, is_ionic, unit_cell, ion_input_list, is_animation,
                  atom_hl_list, bond_hl_list, forced_bonds_list, custom_bond_thresholds, animation_frames,
                  unit_cell_repeats, miller_indices, polyhedra_centers, unit_cell_display="closed",
-                 unit_cell_boundary_color="white", hide_metal_metal_bonds=True):
+                 unit_cell_boundary_color="white", hide_metal_metal_bonds=True,
+                 image_settings=None):
         """
         Initializes the Main_Body class with input and output parameters.
 
@@ -59,6 +60,9 @@ class Main_Body(object):
                                        distance-based bond detection otherwise finds because metal
                                        covalent radii are large. A custom threshold set for a pair in
                                        the Customization tab takes precedence.
+        :param image_settings: (dict) Image tab settings (see ImageRenderer). When
+                               "render_as_image" is true, Manage_Export renders PNG
+                               image(s) instead of exporting a 3D file.
         """
         self._readers: Dict[str, Callable[[], None]] = {
                     ".com":  self.Read_com_File,
@@ -104,6 +108,9 @@ class Main_Body(object):
         self.unit_cell_display = unit_cell_display
         self.unit_cell_boundary_color = unit_cell_boundary_color
         self.hide_metal_metal_bonds = hide_metal_metal_bonds
+        if image_settings is None:
+            image_settings = {"render_as_image": False}
+        self.image_settings = image_settings
         self.lattice_vectors = []     # a, b, c (scaled) - .vasp only
         self._periodic_bonds = None   # cached CellBuilder.find_periodic_bonds result
         
@@ -639,6 +646,9 @@ class Main_Body(object):
                                   export.
         :return: None
         """
+        if self.image_settings.get("render_as_image"):
+            self.Render_Image(file_name_suffix)
+            return
         Export_Data = self.get_module("Export_Data")
         o_name = self.o_file_name + file_name_suffix
         if not self.is_animation:
@@ -646,6 +656,32 @@ class Main_Body(object):
             Export_Data.ExportSceneAs(self.o_folder_path, o_name, self.o_file_type)
         else:
             Export_Data.ExportAnimationAs(self.o_folder_path, o_name, self.o_file_type)
+
+    def Render_Image(self, file_name_suffix=""):
+        """
+        Renders the finished scene to PNG image(s) instead of exporting a 3D
+        file (Image tab: "render as image"). Animations give one image per
+        input frame, in a folder named after the input file.
+
+        Calls:
+        - `render_images` from `ImageRenderer` module.
+
+        :param file_name_suffix: (str) Appended to o_file_name, e.g. "_2x2x2".
+        :return: None
+        """
+        print("9: Rendering image(s) ...")
+        ImageRenderer = self.get_module("ImageRenderer")
+        frame_numbers = None
+        if self.is_animation:
+            Animate = self.get_module("Animate")
+            number_of_frames = Animate.calculate_number_of_frames(self.animation_frames)
+            frame_numbers = []
+            for frame_index in range(number_of_frames):
+                frame_numbers.append(frame_index * Animate.STEP_SIZE)
+        ImageRenderer.render_images(self.image_settings, self.o_folder_path,
+                                    self.o_file_name + file_name_suffix,
+                                    source_name=self.i_file_name,
+                                    frame_numbers=frame_numbers)
 
     def Get_Growth_Specs(self):
         """
@@ -1046,7 +1082,8 @@ if __name__ == "__main__":
                                    params_data["polyhedra_centers"],
                                    params_data["unit_cell_display"],
                                    params_data["unit_cell_boundary_color"],
-                                   params_data["hide_metal_metal_bonds"])
+                                   params_data["hide_metal_metal_bonds"],
+                                   params_data["image_settings"])
     main_body_instance.Obtain_Coords_Connect(main_body_instance.i_file_type)
     main_body_instance.Overwrite_Bonds_if_Needed()
     main_body_instance.Prepare_Atoms_and_Bonds()

@@ -496,10 +496,16 @@ def bake_all_animations(element_list, bond_list, end_frame=40, mode=".fbx"):
         force_nla_tracks_for_glb(element_list + bond_list)
     elif mode==".usdz":
         print("12: .usdz export reads keyframes directly - no baking needed, skipping.")
+    elif mode==".png":
+        print("12: images are rendered frame by frame from the keyframes - no baking needed, skipping.")
     else:
-        raise ValueError(f"Unsupported mode '{mode}'. Only '.fbx', '.glb', and '.usdz' are allowed.")
+        raise ValueError(f"Unsupported mode '{mode}'. Only '.fbx', '.glb', '.usdz' and '.png' are allowed.")
                     
-def animate(anim_frames, mode=".fbx", step_size=20):
+# Blender frames between two input frames. ImageRenderer renders the input
+# frames only, i.e. Blender frames 0, STEP_SIZE, 2*STEP_SIZE, ...
+STEP_SIZE = 20
+
+def animate(anim_frames, mode=".fbx", step_size=STEP_SIZE):
     """
     Orchestrates animation of molecular elements and bonds.
     

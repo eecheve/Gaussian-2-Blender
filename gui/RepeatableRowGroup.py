@@ -30,7 +30,8 @@ class RepeatableRowGroup(object):
                  remove_all_button_text="Remove All",
                  add_tooltip=None, remove_last_tooltip=None, remove_all_tooltip=None,
                  bg="#e0e0e0", fg="black", start_enabled=True,
-                 row_spacing=1, enable_scrolling=False, max_height_fraction=0.2):
+                 row_spacing=1, enable_scrolling=False, max_height_fraction=0.2,
+                 on_rows_changed=None):
         """
         :param parent: The parent widget this group's frame will be placed in.
         :param row_factory: A function that takes one argument (the parent frame
@@ -58,8 +59,12 @@ class RepeatableRowGroup(object):
         :param max_height_fraction: Fraction (0-1) of the screen's height used as the
                                      scrollable area's maximum height. Only used when
                                      enable_scrolling is True.
+        :param on_rows_changed: Optional function (no arguments) called after a row is
+                                 added or removed, e.g. to enable widgets that depend
+                                 on the list being non-empty.
         """
         self.row_factory = row_factory
+        self.on_rows_changed = on_rows_changed
         self.rows = []
         self.row_spacing = row_spacing
         self.enable_scrolling = enable_scrolling
@@ -118,7 +123,10 @@ class RepeatableRowGroup(object):
         """
         self.max_scroll_height = int(ScreenSizeManager.get_screen_height() * max_height_fraction)
 
-        self.canvas = tk.Canvas(master=self.frame, bg=bg, highlightthickness=0)
+        # width/height 0: an empty list takes no space (a tk.Canvas is
+        # about 380x270 px by default). _update_scroll_region grows it.
+        self.canvas = tk.Canvas(master=self.frame, bg=bg, highlightthickness=0,
+                                width=0, height=0)
         self.scrollbar = tk.Scrollbar(master=self.frame, orient="vertical", command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
 
@@ -128,15 +136,26 @@ class RepeatableRowGroup(object):
 
         self.canvas.grid(row=current_row, column=0, sticky="w", pady=(2, 2))
         self.scrollbar.grid(row=current_row, column=1, sticky="ns", pady=(2, 2))
+        self.scrollbar.grid_remove()  # shown only once the rows outgrow the height cap
         return current_row + 1
 
     def _update_scroll_region(self, event=None):
         """
-        Resizes the scrollable canvas to fit its current contents, up to the
-        height cap computed in _setup_scrollable_rows_container(). Runs
-        automatically every time a row is added or removed, since that
-        changes the size of rows_container and triggers its <Configure> event.
+        Resizes the scrollable canvas to fit its current rows, up to the
+        height cap computed in _setup_scrollable_rows_container(), and shows
+        the scrollbar only when the rows are taller than that cap. With no
+        rows the canvas shrinks to nothing, so the buttons sit right under
+        the header.
+
+        Runs on rows_container's <Configure> event and is also called
+        directly after adding/removing rows: a frame whose last child was
+        removed doesn't shrink or send <Configure>, so the row count (not
+        the frame's size) decides the empty case.
         """
+        if not self.rows:
+            self.canvas.configure(width=0, height=0)
+            self.scrollbar.grid_remove()
+            return
         bbox = self.canvas.bbox("all")
         if bbox is None:
             return
@@ -144,12 +163,17 @@ class RepeatableRowGroup(object):
         content_height = bbox[3] - bbox[1]
         display_height = min(content_height, self.max_scroll_height)
         self.canvas.configure(scrollregion=bbox, width=content_width, height=display_height)
+        if content_height > self.max_scroll_height:
+            self.scrollbar.grid()
+        else:
+            self.scrollbar.grid_remove()
 
     def add_row(self):
         """Builds one new row via row_factory and adds it to the bottom of the list."""
         new_row = self.row_factory(self.rows_container)
         new_row.frame.grid(row=len(self.rows), column=0, sticky="w", pady=self.row_spacing)
         self.rows.append(new_row)
+        self._notify_rows_changed()
         return new_row
 
     def remove_last(self):
@@ -159,6 +183,7 @@ class RepeatableRowGroup(object):
         row = self.rows.pop()
         row.destroy()
         self.frame.update_idletasks()
+        self._notify_rows_changed()
 
     def remove_all(self):
         """Removes every row, resetting this group back to empty."""
@@ -166,6 +191,15 @@ class RepeatableRowGroup(object):
             row.destroy()
         self.rows.clear()
         self.frame.update_idletasks()
+        self._notify_rows_changed()
+
+    def _notify_rows_changed(self):
+        """Refits the scrollable area (if any), then calls on_rows_changed."""
+        if self.enable_scrolling:
+            self.frame.update_idletasks()
+            self._update_scroll_region()
+        if self.on_rows_changed:
+            self.on_rows_changed()
 
     def set_enabled(self, enabled):
         """

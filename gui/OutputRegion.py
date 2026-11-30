@@ -4,6 +4,17 @@ import tkinter as tk
 from gui.CreateTooltip import CreateTooltip
 from gui import Styles
 
+# Output types the dropdown can offer. The main window picks one list with
+# set_allowed_output_types depending on the other tabs:
+#   STANDARD_OUTPUT_TYPES  - a normal 3D model
+#   ANIMATION_OUTPUT_TYPES - 'is animation' checked (formats that keep keyframes)
+#   IMAGE_OUTPUT_TYPES     - 'render as image' checked (Image tab), with or
+#                            without animation. Add more image formats here.
+STANDARD_OUTPUT_TYPES = [".fbx", ".obj", ".dae", ".glb", ".stl", ".usdz"]
+ANIMATION_OUTPUT_TYPES = [".fbx", ".glb", ".usdz"]
+IMAGE_OUTPUT_TYPES = [".png"]
+DEFAULT_OUTPUT_TYPE = ".glb"
+
 class OutputRegion(object):
     """Section of the app that selects the output path for the converted file(s)"""
     def __init__(self, parent, initial_dir):
@@ -51,9 +62,9 @@ class OutputRegion(object):
         self.ttp_outputTypeLabel = CreateTooltip(self.lbl_outputType,
                                            "Different rendering formats supported by Gaussian2Blender")
 
-        self.lst_outputTypes = [".fbx", ".obj", ".dae", ".glb", ".stl", ".usdz"]
+        self.lst_outputTypes = list(STANDARD_OUTPUT_TYPES)
         self.var_outputTypes = tk.StringVar()
-        self.var_outputTypes.set(".glb")
+        self.var_outputTypes.set(DEFAULT_OUTPUT_TYPE)
         self.drp_outputTypes = tk.OptionMenu(self.frame, 
                                         self.var_outputTypes, 
                                         *self.lst_outputTypes,
@@ -77,29 +88,28 @@ class OutputRegion(object):
     def dropdown_callout(self, event):
         print("#### OUTPUT TYPE UPDATED ####")
 
-    def restrict_output_types_for_animation(self, is_animation):
+    def set_allowed_output_types(self, allowed_types):
         """
-        Updates the list of selectable output file types based on whether animation is enabled.
+        Rebuilds the output type dropdown so it only offers ``allowed_types``
+        (one of the *_OUTPUT_TYPES lists at the top of this file).
 
-        Parameters:
-            is_animation (bool): Indicates whether the animation mode is active.
+        If the current selection isn't allowed anymore, the default type is
+        selected when allowed, otherwise the first allowed type.
 
-        Behavior:
-            - Clears the current dropdown menu options.
-            - Populates the menu with the appropriate list of file types.
-            - Resets the selected output type if the current selection is no longer valid.
+        :param allowed_types: list of extensions, e.g. [".png"].
         """
-        if is_animation:
-            allowed = [".fbx", ".glb", ".usdz"]
-        else:
-            allowed = [".fbx", ".obj", ".dae", ".glb", ".stl", ".usdz"]
+        self.lst_outputTypes = list(allowed_types)
 
         menu = self.drp_outputTypes["menu"]
         menu.delete(0, "end")
-        for opt in allowed:
-            menu.add_command(label=opt, command=lambda value=opt: self.var_outputTypes.set(value))
+        for output_type in allowed_types:
+            # value=output_type freezes this entry's own type; a plain
+            # lambda would make every entry set the last type in the list.
+            menu.add_command(label=output_type,
+                             command=lambda value=output_type: self.var_outputTypes.set(value))
 
-        if self.var_outputTypes.get() not in allowed:
-            self.var_outputTypes.set(allowed[0])
-
-
+        if self.var_outputTypes.get() not in allowed_types:
+            if DEFAULT_OUTPUT_TYPE in allowed_types:
+                self.var_outputTypes.set(DEFAULT_OUTPUT_TYPE)
+            else:
+                self.var_outputTypes.set(allowed_types[0])
