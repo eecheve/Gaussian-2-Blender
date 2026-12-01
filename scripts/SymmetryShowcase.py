@@ -15,6 +15,13 @@ For the built molecule:
        remove everything added for that class
 Output: output/<name>/<name>_<class>.glb (or .fbx/.usdz), or with "render
 as image" output/<name>/<name>_<class>/<name>_<class>_000.png ...
+
+Export row (each independent; defaults keep the behaviour above):
+  animation_files (on)  - the per-class animations above
+  elements_file  (off)  - output/<name>/<name>_elements.glb, every element as
+                          its own named object (SymmetryExport)
+  motion_data    (off)  - a "motion" section in <name>_symmetry.json, one
+                          entry per element (SymmetryExport)
 """
 
 import json
@@ -29,6 +36,7 @@ import SymmetryElementBuilder
 import GhostBuilder
 import SymmetryAnimator
 import AtomHighlighter
+import SymmetryExport
 
 DESTINATION_COLOR = "#ffd700"     # yellow highlight on the tracer's destination
 TYPE_FOR_OPTION = {"C": "rotations", "sigma": "mirror_planes", "i": "inversion", "S": "improper_rotations"}
@@ -51,7 +59,7 @@ def wanted(element, settings):
     return bool(settings.get(option, True))
 
 
-def write_summary(path, result, classes, labels, settings, input_name):
+def write_summary(path, result, classes, labels, settings, input_name, elements=None):
     """Point group, classes, geometry and atom mappings (by atom label) for later use."""
     entries = []
     for element in classes:
@@ -77,6 +85,15 @@ def write_summary(path, result, classes, labels, settings, input_name):
         "classes": entries,
         "detected_with": "pymatgen PointGroupAnalyzer (MIT), Ong et al., Comput. Mater. Sci. 68 (2013) 314",
     }
+    if elements is not None and (settings.get("elements_file") or settings.get("motion_data")):
+        # One entry per element; "element" is also the object name in <name>_elements.glb
+        # (shortened there if longer than 63 characters - see SymmetryExport).
+        summary["elements"] = [SymmetryExport.element_record(element) for element in elements]
+    if elements is not None and settings.get("motion_data"):
+        summary["motion"] = {
+            "conventions": SymmetryExport.motion_conventions(),
+            "elements": [SymmetryExport.motion_record(element, labels) for element in elements],
+        }
     with open(path, "w", encoding="utf-8") as summary_file:
         json.dump(summary, summary_file, indent=2)
 
@@ -121,17 +138,29 @@ def run(settings, names_and_pos, output_folder, output_name, input_name, deliver
     classes = SymmetryElements.classes_for_result(result, coordinates, symbols)
     print(f"Symmetry: point group {result['point_group']}, {len(classes)} class(es) of operations.")
 
+    elements = None
+    if settings.get("elements_file") or settings.get("motion_data"):
+        try:
+            elements = [element for element in
+                        SymmetryElements.elements_for_result(result, classes, coordinates, symbols, labels)
+                        if wanted(element, settings)]
+            print(f"Symmetry: {len(elements)} symmetry element(s).")
+        except Exception as error:          # never lose the class animations over the extras
+            print(f"Symmetry: could not list the individual elements ({error}) - "
+                  "no elements file or motion data.")
+            elements = None
+
     folder = os.path.join(output_folder, output_name)
     os.makedirs(folder, exist_ok=True)
     write_summary(os.path.join(folder, f"{output_name}_symmetry.json"), result, classes,
-                  labels, settings, input_name)
+                  labels, settings, input_name, elements)
     if not classes:
         print("Symmetry: no symmetry operations besides the identity (C1) - nothing to animate.")
-        return
 
     center = Vector(result["center"])
     radius = molecule_radius(scene, center)
-    for element in classes:
+    animation_classes = classes if settings.get("animation_files", True) else []
+    for element in animation_classes:
         if not wanted(element, settings):
             continue
         print(f"Symmetry: animating {element['name']} ...")
@@ -168,4 +197,7 @@ def run(settings, names_and_pos, output_folder, output_name, input_name, deliver
                     materials.append(slot.material)
         remove_objects(created, materials)
         scene.frame_set(0)
+    if settings.get("elements_file") and elements is not None:
+        scene.frame_set(0)
+        SymmetryExport.build_elements_file(elements, center, radius, folder, output_name)
     print(f"Symmetry: done - files in {folder}")

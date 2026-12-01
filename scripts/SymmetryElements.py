@@ -16,6 +16,12 @@ Classes: A and B are in the same class when B = g A g^-1 for some
 operation g of the group. Classes that are powers of the same element
 (C4 and C4^3, both turning about the same axis) are merged, so each
 animated "class" is one kind of element.
+
+Elements (export options "all elements in one file" / "export motion data"):
+one entry per symmetry ELEMENT rather than per class - every mirror plane,
+every rotation axis (one per axis line and type, at its highest order), every
+improper axis, the inversion center - each named after the atoms it leaves in
+place and the atoms it moves (see element_name).
 """
 
 import math
@@ -301,6 +307,7 @@ def symmetry_classes(operations, center, coordinates, symbols):
             "tracer": moved_atom,
             "destination": destination,
             "axes": axes,
+            "members": list(members),
         }
         if description["type"] == "sigma":
             normals = []
@@ -395,3 +402,203 @@ def classes_for_result(result, coordinates, symbols):
     if is_linear_group(result["point_group"]):
         return linear_classes(result["point_group"], result["center"], coordinates, symbols)
     return symmetry_classes(result["operations"], result["center"], coordinates, symbols)
+
+
+# ------------------------------------------------------- elements, one by one
+
+ELEMENT_TYPE_ORDER = {"C": 0, "S": 1, "sigma": 2, "i": 3}
+
+
+def sign_fixed(axis):
+    """The same axis line always written with the same sign (first non-zero component positive)."""
+    vector = np.array(axis, dtype=float)
+    for component in vector:
+        if abs(component) > 1e-3:
+            return vector if component > 0 else -vector
+    return vector
+
+
+def mapping_groups(mapping):
+    """
+    :return: (fixed atom indices, moved groups). A moved group is one cycle of
+             the permutation, starting at its lowest index and following the
+             operation (i -> mapping[i]); groups are in order of their first atom.
+             None if the mapping is not a permutation (a failed match).
+    """
+    if sorted(mapping) != list(range(len(mapping))):
+        return None
+    fixed, groups, seen = [], [], set()
+    for start in range(len(mapping)):
+        if mapping[start] == start:
+            fixed.append(start)
+            continue
+        if start in seen:
+            continue
+        cycle, atom = [], start
+        while atom not in seen:
+            seen.add(atom)
+            cycle.append(atom)
+            atom = mapping[atom]
+        groups.append(cycle)
+    return fixed, groups
+
+
+def element_name(prefix, mapping, labels):
+    """
+    sigma_<atoms on the plane>_x_<swapped pairs>, C<n>_<atoms on the axis>_x_<cycles>,
+    S<n>_..., i_<atom at the center>_x_<swapped pairs>.
+
+    Atom labels as T2B writes them (C01, H02 ...); "-" = moved to, "," separates
+    groups, "_x_" separates the atoms left in place from the atoms moved. An
+    element with no atom on it starts directly with "_x_". No dots, brackets,
+    colons or slashes: three.js strips those from node names.
+    Methane: sigma_C01,H02,H03_x_H04-H05  C3_C01,H02_x_H03-H04-H05  S4_C01_x_H02-H03-H04-H05
+    """
+    parts = mapping_groups(mapping)
+    if parts is None:
+        return None
+    fixed, groups = parts
+    name = prefix
+    if fixed:
+        name += "_" + ",".join(labels[i] for i in fixed)
+    if groups:
+        name += "_x_" + ",".join("-".join(labels[i] for i in cycle) for cycle in groups)
+    return name
+
+
+def element_prefix(kind, order):
+    if kind == "sigma":
+        return "sigma"
+    if kind == "i":
+        return "i"
+    if kind == "C" and order == 0:
+        return "Cinf"
+    return f"{kind}{order}"
+
+
+def element_entry(kind, order, axis, angle_deg, matrix, class_name, center, coordinates,
+                  symbols, labels, plane_kind_value=None):
+    mapping = atom_mapping(matrix, center, coordinates, symbols)
+    moved_atom, destination = tracer_atom(mapping)
+    parts = mapping_groups(mapping)
+    fixed, groups = parts if parts is not None else ([], [])
+    entry = {
+        "name": element_name(element_prefix(kind, order), mapping, labels),
+        "type": kind, "order": order, "class": class_name,
+        "axis": None if axis is None else [float(v) for v in axis],
+        "angle_deg": float(angle_deg), "matrix": np.array(matrix).tolist(),
+        "mapping": mapping, "tracer": moved_atom, "destination": destination,
+        "on": [labels[i] for i in fixed],
+        "moved": [[labels[i] for i in cycle] for cycle in groups],
+    }
+    if kind == "sigma":
+        entry["plane_kind"] = plane_kind_value or ""
+    return entry
+
+
+def symmetry_elements(operations, center, coordinates, symbols, labels, classes):
+    """
+    :param classes: this molecule's symmetry_classes (for each element's class name).
+    :return: one dict per element (identity excluded), in a fixed order - rotation
+             axes by decreasing order, improper axes, planes, inversion center - each
+             {"name", "type", "order", "class", "axis", "angle_deg", "matrix" (the
+             360/n operation, counterclockwise about +axis), "mapping", "tracer",
+             "destination", "on", "moved"} (+ "plane_kind" for planes).
+    """
+    matrices = [np.array(operation, dtype=float) for operation in operations]
+    center = np.array(center, dtype=float)
+    coordinates = np.array(coordinates, dtype=float)
+    descriptions = [describe_operation(matrix) for matrix in matrices]
+    class_of = {}
+    kind_of_class = {}
+    for entry in classes:
+        kind_of_class[entry["name"]] = entry.get("plane_kind", "")
+        for index in entry.get("members", []):
+            class_of[index] = entry["name"]
+
+    elements = []
+    # Planes and the inversion center: one element per operation.
+    for index, description in enumerate(descriptions):
+        if description["type"] == "sigma":
+            # A plane's kind (h, v or none) is its class's: judged one plane at a time
+            # against an arbitrary principal axis, planes of one class would disagree.
+            normal = sign_fixed(description["axis"])
+            class_name = class_of.get(index, "sigma")
+            elements.append(element_entry(
+                "sigma", 1, normal, 0.0, matrices[index], class_name, center,
+                coordinates, symbols, labels, kind_of_class.get(class_name, "")))
+        elif description["type"] == "i":
+            elements.append(element_entry("i", 2, None, 180.0, matrices[index],
+                                          class_of.get(index, "i"), center, coordinates,
+                                          symbols, labels))
+    # Proper and improper axes: one element per axis line and type, at its highest order,
+    # animated by the 360/n turn counterclockwise about the sign-fixed axis.
+    for kind in ("C", "S"):
+        lines = {}
+        for index, description in enumerate(descriptions):
+            if description["type"] != kind:
+                continue
+            key = axis_line_key(description["axis"])
+            lines.setdefault(key, []).append(index)
+        for key, members in lines.items():
+            order = max(descriptions[i]["order"] for i in members)
+            axis = sign_fixed(descriptions[members[0]]["axis"])
+            angle = 360.0 / order
+            representative = None
+            for i in members:
+                d = descriptions[i]
+                if d["order"] == order and d.get("power", 1) == 1:
+                    if float(np.dot(d["axis"], axis)) > 0 or order == 2:
+                        representative = i
+                        break
+            if representative is None:          # only the inverse turn was listed: build the matrix
+                representative = members[0]
+            matrix = rotation_matrix(axis, math.radians(angle))
+            if kind == "S":
+                matrix = (np.identity(3) - 2.0 * np.outer(axis, axis)) @ matrix
+            elements.append(element_entry(kind, order, axis, angle, matrix,
+                                          class_of.get(representative, f"{kind}{order}"),
+                                          center, coordinates, symbols, labels))
+    elements.sort(key=lambda e: (ELEMENT_TYPE_ORDER[e["type"]], -e["order"], e["name"] or ""))
+    make_unique(elements)
+    return elements
+
+
+def rotation_matrix(axis, angle):
+    """Counterclockwise rotation by angle (radians) about the unit axis (right-hand rule)."""
+    x, y, z = np.array(axis, dtype=float) / np.linalg.norm(axis)
+    c, s, t = math.cos(angle), math.sin(angle), 1.0 - math.cos(angle)
+    return np.array([[t * x * x + c, t * x * y - s * z, t * x * z + s * y],
+                     [t * x * y + s * z, t * y * y + c, t * y * z - s * x],
+                     [t * x * z - s * y, t * y * z + s * x, t * z * z + c]])
+
+
+def make_unique(elements):
+    """A failed atom match gives no name; two identical names get _2, _3 (both should be rare)."""
+    seen = {}
+    for index, element in enumerate(elements):
+        name = element["name"] or f"{element_prefix(element['type'], element['order'])}_{index + 1}"
+        if name in seen:
+            seen[name] += 1
+            name = f"{name}_{seen[name]}"
+        else:
+            seen[name] = 1
+        element["name"] = name
+
+
+def elements_for_result(result, classes, coordinates, symbols, labels):
+    """Entry point: the detector's result -> one entry per symmetry element."""
+    if is_linear_group(result["point_group"]):
+        center = np.array(result["center"], dtype=float)
+        coords = np.array(coordinates, dtype=float)
+        elements = []
+        for entry in classes:
+            axis = entry["axis"]
+            elements.append(element_entry(entry["type"], entry["order"], axis, entry["angle_deg"],
+                                          np.array(entry["matrix"]), entry["name"], center, coords,
+                                          symbols, labels, entry.get("plane_kind")))
+        elements.sort(key=lambda e: (ELEMENT_TYPE_ORDER[e["type"]], -e["order"], e["name"] or ""))
+        make_unique(elements)
+        return elements
+    return symmetry_elements(result["operations"], result["center"], coordinates, symbols,
+                             labels, classes)

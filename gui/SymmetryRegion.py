@@ -11,8 +11,10 @@ Sections:
                      SymmetryErrorDialog with the developer's contact.
   options          - "show symmetry operations" turns the rest on: which
                      kinds of operations, what to display (planes and axes;
-                     the traced atom's highlight), tolerance, and how many
-                     images per animation when "render as image" is on
+                     the traced atom's highlight), what to export (animation
+                     files; all elements in one file; motion data for other
+                     programs), tolerance, and how many images per animation
+                     when "render as image" is on
 
 Like ImageRegion, this region never touches other tabs; the main window
 passes callbacks and tells it when image mode changes (set_image_mode).
@@ -43,6 +45,19 @@ OPERATION_OPTIONS = [
     ("inversion", "inversion (i)"),
     ("improper_rotations", "improper rotations (Sn)"),
 ]
+# (settings key, checkbox text, default, tooltip) - the "export" row
+EXPORT_OPTIONS = [
+    ("animation_files", "animation files", True,
+     "Save one animated 3D file per class of symmetry operations (the current behaviour)"),
+    ("elements_file", "all elements in one file", False,
+     "Save one still 3D file with the molecule and every plane, axis and inversion center as "
+     "separate, named objects that other programs can show or hide one at a time"),
+    ("motion_data", "export motion data", False,
+     "Save each symmetry operation as numbers (its matrix, timing and the atoms it moves) in the "
+     ".json summary, so websites and other programs can replay the animation on their own copy "
+     "of the molecule without a separate 3D file per operation"),
+]
+
 IMAGE_FRAMES_RANGE = (2, 48)
 DEFAULT_IMAGE_FRAMES = 12
 INSTALL_POLL_MS = 1000
@@ -79,6 +94,9 @@ class SymmetryRegion(object):
             self.operation_vars[key] = tk.BooleanVar(value=True)
         self.var_showElements = tk.BooleanVar(value=True)
         self.var_trace = tk.BooleanVar(value=True)
+        self.export_vars = {}
+        for key, text, default, tooltip in EXPORT_OPTIONS:
+            self.export_vars[key] = tk.BooleanVar(value=default)
         self.var_tolerance = tk.StringVar(value=DEFAULT_TOLERANCE_LABEL)
         self.var_imageFrames = tk.IntVar(value=DEFAULT_IMAGE_FRAMES)
         self.var_status = tk.StringVar()
@@ -138,6 +156,17 @@ class SymmetryRegion(object):
                       "Follow the first atom the operation moves: when the operation ends, the atom "
                       "it lands on is highlighted in yellow")
 
+        self.frm_export = tk.Frame(master=self.frame, bg=Styles.PANEL_BG)
+        self.lbl_export = tk.Label(master=self.frm_export, text="export",
+                                   bg=Styles.PANEL_BG, fg=Styles.TEXT_FG)
+        self.export_checkboxes = []
+        for key, text, default, tooltip in EXPORT_OPTIONS:
+            checkbox = tk.Checkbutton(master=self.frm_export, text=text,
+                                      variable=self.export_vars[key],
+                                      bg=Styles.PANEL_BG, fg=Styles.TEXT_FG)
+            CreateTooltip(checkbox, tooltip)
+            self.export_checkboxes.append(checkbox)
+
         self.frm_tolerance = tk.Frame(master=self.frame, bg=Styles.PANEL_BG)
         self.lbl_tolerance = tk.Label(master=self.frm_tolerance, text="tolerance",
                                       bg=Styles.PANEL_BG, fg=Styles.TEXT_FG)
@@ -182,10 +211,16 @@ class SymmetryRegion(object):
         self.lbl_display.grid(row=0, column=0, padx=(0, 6))
         self.chk_showElements.grid(row=0, column=1, sticky="w")
         self.chk_trace.grid(row=0, column=2, sticky="w")
-        self.frm_tolerance.grid(row=6, column=0, columnspan=2, sticky="w", pady=2)
+        self.frm_export.grid(row=6, column=0, columnspan=3, sticky="w")
+        self.lbl_export.grid(row=0, column=0, padx=(0, 6))
+        column = 1
+        for checkbox in self.export_checkboxes:
+            checkbox.grid(row=0, column=column, sticky="w")
+            column += 1
+        self.frm_tolerance.grid(row=7, column=0, columnspan=2, sticky="w", pady=2)
         self.lbl_tolerance.grid(row=0, column=0, padx=(0, 6))
         self.cmb_tolerance.grid(row=0, column=1)
-        self.frm_frames.grid(row=7, column=0, columnspan=2, sticky="w", pady=(2, 4))
+        self.frm_frames.grid(row=8, column=0, columnspan=2, sticky="w", pady=(2, 4))
         self.lbl_frames.grid(row=0, column=0, padx=(0, 6), sticky="s")
         self.scl_frames.grid(row=0, column=1)
         self.lbl_framesNote.grid(row=0, column=2, padx=(6, 0), sticky="s")
@@ -210,6 +245,8 @@ class SymmetryRegion(object):
             checkbox.configure(state=option_state)
         self.chk_showElements.configure(state=option_state)
         self.chk_trace.configure(state=option_state)
+        for checkbox in self.export_checkboxes:
+            checkbox.configure(state=option_state)
         self.cmb_tolerance.configure(state="readonly" if enabled else tk.DISABLED)
         frames_state = tk.NORMAL if (enabled and self.is_image_mode) else tk.DISABLED
         self.scl_frames.configure(state=frames_state)
@@ -352,7 +389,8 @@ class SymmetryRegion(object):
     def get_symmetry_settings(self):
         """
         :return: {"enabled", "tolerance", "rotations", "mirror_planes", "inversion",
-                  "improper_rotations", "show_elements", "trace", "image_frames"} for the config.
+                  "improper_rotations", "show_elements", "trace", "image_frames",
+                  "animation_files", "elements_file", "motion_data"} for the config.
         """
         settings = {
             "enabled": self.is_enabled(),
@@ -363,6 +401,13 @@ class SymmetryRegion(object):
         }
         for key, text in OPERATION_OPTIONS:
             settings[key] = self.operation_vars[key].get()
+        for key, text, default, tooltip in EXPORT_OPTIONS:
+            settings[key] = self.export_vars[key].get()
+        if settings["enabled"] and not any(settings[key] for key, *rest in EXPORT_OPTIONS):
+            # Nothing to export would make a run that produces only the summary.
+            self.export_vars["animation_files"].set(True)
+            settings["animation_files"] = True
+            print("Symmetry: no export option was checked - 'animation files' turned back on.")
         return settings
 
     def reset(self):
@@ -371,6 +416,8 @@ class SymmetryRegion(object):
             self.operation_vars[key].set(True)
         self.var_showElements.set(True)
         self.var_trace.set(True)
+        for key, text, default, tooltip in EXPORT_OPTIONS:
+            self.export_vars[key].set(default)
         self.var_tolerance.set(DEFAULT_TOLERANCE_LABEL)
         self.var_imageFrames.set(DEFAULT_IMAGE_FRAMES)
         self.update_widget_states()

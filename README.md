@@ -48,6 +48,11 @@ Manual install (offline or IT-managed computers), with Blender's Python (adjust 
 ```bash
 "<Blender folder>/<version>/python/bin/python.exe" -m pip install --require-hashes --no-deps --only-binary=:all: --target "<TheorChem2Blender folder>/external_libs/py311" -r "<TheorChem2Blender folder>/external_data/symmetry_requirements.txt"
 ```
+The **export** row chooses what is saved: `animation files` (one animated file per class, the default),
+`all elements in one file` (`<name>_elements.glb`, every plane, axis and inversion center as its own named
+object) and `export motion data` (each operation's matrix and timing in `<name>_symmetry.json`, for websites
+and other programs that replay the animations themselves). Names and formats: `docs/api.rst`.
+
 Licences of third-party software: see `THIRD_PARTY_LICENSES.md`.
 
 ## FOR DEVELOPERS

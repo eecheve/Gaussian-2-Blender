@@ -85,6 +85,7 @@ class Instructions:
             ("    16.4. Display: 'show planes and axes' draws each operation's axis (with an arrow), mirror plane or inversion center; 'highlight atom and trace' follows the first moved atom and highlights in yellow the atom it lands on. Both are on by default.\n", "italic"),
             ("    16.5. Tolerance: how far an atom may be from its symmetric partner. Use 'loose' for structures that are only nearly symmetric.\n", "italic"),
             ("    16.6. Limits: molecules above 300 atoms, or a detection taking longer than 120 seconds, are skipped with a message.\n", "italic"),
+            ("    16.7. Export: 'animation files' (on by default) saves one animated file per class, as above. 'all elements in one file' saves '<name>_elements.glb': the molecule with every plane, axis and inversion center as its own object, named after the atoms it leaves in place and the atoms it moves (e.g. sigma_C01,H02,H03_x_H04-H05), so other programs can show or hide each one. 'export motion data' adds each operation's matrix, timing and moved atoms to '<name>_symmetry.json', so websites and other programs can replay the animations themselves.\n", "italic"),
             ("17. With 'render as image' (Image tab), each animation becomes a folder of '.png' images; 'images per animation' sets how many.\n", "normal")
         ],
         "image": [

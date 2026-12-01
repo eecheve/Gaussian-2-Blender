@@ -284,6 +284,44 @@ Symmetry Element Builder Module
    :show-inheritance:
    :no-index:
 
+Symmetry Export Module
+----------------------
+.. automodule:: SymmetryExport
+   :members:
+   :undoc-members:
+   :show-inheritance:
+   :no-index:
+
+Symmetry export: element names and motion data
+----------------------------------------------
+The Symmetry tab's **export** row has three independent options:
+
+- ``animation files`` (on by default): one animated file per class of operations, as before.
+- ``all elements in one file``: ``<name>_elements.glb``, the molecule plus every symmetry element as its
+  own object. Each element object carries glTF *extras* (custom properties): ``element`` (full name),
+  ``type`` (``C``, ``S``, ``sigma``, ``i``), ``order``, ``class``, ``axis_or_normal``, ``angle_deg``,
+  ``on``, ``moved`` and, for planes, ``plane_kind`` (``h``, ``v`` or empty). Objects are exported visible.
+- ``export motion data``: an ``elements`` list and a ``motion`` section in ``<name>_symmetry.json``.
+
+**Element names** list the atoms the element leaves in place and the atoms it moves, with the atom labels
+T2B writes (``C01``, ``H02`` ...):
+
+- mirror plane: ``sigma_<atoms on the plane>_x_<swapped pairs>`` (methane: ``sigma_C01,H02,H03_x_H04-H05``)
+- rotation axis: ``C<n>_<atoms on the axis>_x_<cycles>`` (``C3_C01,H02_x_H03-H05-H04``)
+- improper axis: ``S<n>_<atoms on the axis>_x_<cycles>`` (``S4_C01_x_H02-H04-H03-H05``)
+- inversion center: ``i_<atom at the center>_x_<swapped pairs>``
+
+``-`` means "moved to", ``,`` separates groups, ``_x_`` separates fixed from moved atoms; an element with no
+atom on it starts with ``_x_``. Each cycle starts at its lowest label and follows the 360/n turn
+counterclockwise about the axis. One element per axis line and type, at its highest order. The names use no
+``. [ ] : /`` (three.js removes those from node names). Blender object names stop at 63 characters: a longer
+name is shortened on the object, and the full name is always in the ``element`` extra.
+
+**Motion entries** (one per element) add ``motion`` (``rotate``, ``reflect``, ``invert``,
+``rotate_reflect``), ``matrix`` (3x3 about ``center``), ``tracer`` (atom and destination) and ``timeline``
+(24 fps; ``grow``, ``rotate`` and/or ``squash``, ``operation``, ``hold``, ``last_frame``, interpolation).
+``motion.conventions`` explains how to replay them; the timings are those of ``SymmetryAnimator``.
+
 Ghost Builder Module
 --------------------
 .. automodule:: GhostBuilder
